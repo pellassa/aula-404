@@ -16,7 +16,7 @@ I progressi restano nel browser. Il gioco non chiede account e non raccoglie dat
 |---|---|---|
 | 1. Dentro il PC | 12 | Componenti in 3D, montaggio, diagnosi dei guasti |
 | 2. Primi comandi | 6 | Prompt dei comandi simulato, con obiettivi guidati |
-| 3. Richieste vere | 3 | File spariti, processi, gruppi e permessi |
+| 3. Richieste vere | 5 | File spariti, processi, gruppi e permessi, avvio automatico e file batch |
 
 Ogni livello vale fino a tre stelle: problema risolto, tempo, soldi. Il tempo è simulato: ogni prova o comando costa minuti.
 

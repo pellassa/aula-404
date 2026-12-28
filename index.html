@@ -69,8 +69,10 @@ LV=[
 ['t4',1,'term',4,'Processi','Marta, 3ªB','Chiudere un programma che non risponde.',9,0,40],
 ['t5',1,'term',5,'Utenti','Sandro, tecnico','Chi sei, e che cosa ti è permesso.',10,0,40],
 ['r0',2,'term',6,'File sparito','Giada, 3ªB','La relazione c’era ieri sera. La consegna è tra mezz’ora.',16,0,90],
-['r1',2,'term',7,'PC bloccato','Omar, 4ªA','Lentissimo, e con una tesina aperta e non salvata.',25,0,110],
-['r2',2,'term',8,'Accesso negato','Prof. Riva','Deve inserire i voti e non riesce a salvare.',18,0,130]
+['r1',2,'term',7,'PC bloccato','Omar, 4ªA','Un programma si sta mangiando il PC. E c’è una tesina aperta, non salvata.',12,0,90],
+['r2',2,'term',8,'Accesso negato','Prof. Riva','Deve inserire i voti e non riesce a salvare.',18,0,130],
+['r3',2,'term',9,'Avvio automatico','Sandro, tecnico','Che cosa parte da solo quando accendi il PC, e che cos’è un file batch.',10,0,50],
+['r4',2,'term',10,'Torna sempre','Omar, 4ªA','Lo chiudi, e dopo un attimo è di nuovo lì. Il più difficile della tappa.',20,0,140]
 ].map(([id,T,f,a,n,w,d,tm,te,q])=>({id,T,f,a,n,w,d,tm,te,q}));
 let S={v:1,b:{},sv:{},build:null,kn:[],mute:0,dev:0,g:[]},cur=null,F={},hud={min:0,eur:0},taps=0;
 const ns=l=>(S.b[l.id]||[]).filter(Boolean).length,tot=()=>LV.reduce((s,l)=>s+ns(l),0),of=t=>LV.filter(l=>l.T==t),done=t=>of(t).every(l=>ns(l)>0),open=t=>S.dev||t==0||(done(t-1)&&tot()>=TP[t][2]);
