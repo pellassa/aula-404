@@ -18,6 +18,7 @@ I progressi restano nel browser. Il gioco non chiede account e non raccoglie dat
 | 2. Primi comandi | 6 | Prompt dei comandi simulato, con obiettivi guidati |
 | 3. Richieste vere | 6 | File spariti, processi, gruppi e permessi, avvio automatico e file batch |
 | 4. La rete | 5 | Indirizzi, DHCP, gateway, DNS, trovare il punto in cui si interrompe |
+| 5. Stagista | 7 | Ticket incompleti, priorità, Active Directory, note di chiusura |
 
 Ogni livello vale fino a tre stelle: problema risolto, tempo, soldi. Il tempo è simulato: ogni prova o comando costa minuti.
 
@@ -37,4 +38,5 @@ Sono utili soprattutto queste segnalazioni:
 - `index.html`: mappa, stelle, progressi
 - `hw.html`: tappa 1
 - `term.html`: tappe da 2 a 4
+- `desk.html`: tappa 5
 - `lib/`: three.js r128 (MIT), caratteri Figtree e JetBrains Mono (OFL), con le rispettive licenze

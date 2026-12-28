@@ -48,7 +48,7 @@ dialog h2{font-size:27px;font-weight:800;line-height:1.1;font-stretch:112%}#dl>d
 {
 const $=i=>document.getElementById(i),SV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
 // id, file, argomento, nome, chi, descrizione, minuti e euro per la stella, preventivo esterno
-const TP=[['Dentro il PC','Riconosci i pezzi, monta una macchina, trova i guasti ragionando.',0],['Primi comandi','Il Prompt dei comandi, un obiettivo alla volta.',20],['Richieste vere','Nessuno ti dice quale comando usare.',34],['La rete','Dal cavo al nome del sito: scopri dove si interrompe la strada.',46]],
+const TP=[['Dentro il PC','Riconosci i pezzi, monta una macchina, trova i guasti ragionando.',0],['Primi comandi','Il Prompt dei comandi, un obiettivo alla volta.',20],['Richieste vere','Nessuno ti dice quale comando usare.',34],['La rete','Dal cavo al nome del sito: scopri dove si interrompe la strada.',46],['Stagista','Arrivano i ticket: capire che cosa ti chiedono, risolvere, chiudere bene.',58]],
 LV=[
 ['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Tocca i pezzi di un PC aperto per scoprire cosa sono. Poi sette domande per vedere se te li ricordi.',12,16,40],
 ['h2',0,'hw','b','Montaggio','Sandro, tecnico','Assembla un PC da zero scegliendo i pezzi compatibili, poi accendilo. Quello che monti lo userà qualcuno.',20,0,90],
@@ -78,15 +78,22 @@ LV=[
 ['n1',3,'term',13,'Chi dà gli indirizzi','Sandro, tecnico','Un cavo, un indirizzo strano e il server che li distribuisce.',12,0,50],
 ['n2',3,'term',14,'Scritto a mano','Prof. Ferri','Qualcuno ha seguito una guida per velocizzare internet.',12,0,60],
 ['n3',3,'term',15,'Nessuna pagina','Prof.ssa Conti','Un solo PC non naviga, e quello accanto sì.',14,0,100],
-['n4',3,'term',16,'Tutta l’aula','Prof. Riva','Non naviga nessuno. Non devi riparare: devi capire chi chiamare.',12,0,150]
+['n4',3,'term',16,'Tutta l’aula','Prof. Riva','Non naviga nessuno. Non devi riparare: devi capire chi chiamare.',12,0,150],
+['i0',4,'desk','mouse','Il primo ticket','Paolo, segreteria','Impari a leggere un ticket, fare domande e lasciare una nota utile.',8,0,30],
+['i1',4,'desk','lento','Lo spengo tutte le sere','Carla, biblioteca','PC lentissimo, e una spiegazione che non torna.',9,0,60],
+['i2',4,'desk','net','Non va internet','Fabio, ufficio tecnico','Tre parole, nessuna descrizione.',8,0,50],
+['i3',4,'desk','prio','Chi viene prima','Sandro, tecnico','Sei ticket, tutti convinti di essere urgenti.',8,0,40],
+['i4',4,'desk','login','Chi sei per la rete','Giulia, nuova docente','Active Directory, account bloccati e password scadute.',8,0,50],
+['i5',4,'desk','stampa','Urgente!!!','Prof. Riva','La stampante di rete è rotta. O almeno così dice lui.',8,0,80],
+['i6',4,'desk','coda','Lunedì mattina','Tutta la scuola','Quattro ticket insieme, e non tutti possono aspettare.',34,0,200]
 ].map(([id,T,f,a,n,w,d,tm,te,q])=>({id,T,f,a,n,w,d,tm,te,q}));
 let S={v:1,b:{},sv:{},build:null,kn:[],mute:0,dev:0,g:[]},cur=null,F={},hud={min:0,eur:0},taps=0;
 const ns=l=>(S.b[l.id]||[]).filter(Boolean).length,tot=()=>LV.reduce((s,l)=>s+ns(l),0),of=t=>LV.filter(l=>l.T==t),done=t=>of(t).every(l=>ns(l)>0),open=t=>S.dev||t==0||(done(t-1)&&tot()>=TP[t][2]);
 const free=l=>S.dev||(open(l.T)&&(of(l.T)[0]==l||ns(of(l.T)[of(l.T).indexOf(l)-1])>0)),nxt=()=>LV.find(l=>!ns(l)&&free(l));
 const save=()=>{try{localStorage.setItem('aula404-gioco',JSON.stringify(S))}catch(e){}},ss=a=>`<span class="ss">${[0,1,2].map(i=>`<span class="${a?.[i]?'y':''}">${SV}</span>`).join('')}</span>`;
-function map(){const n=nxt();$('ts').textContent=tot()+' / '+LV.length*3;$('tm').textContent=Object.values(S.sv).reduce((a,b)=>a+b,0)+' €';$('rk').textContent='Ruolo: '+(done(3)?'pronto per lo stage':done(2)?'aiutante esperto':done(1)?'aiutante del laboratorio':done(0)?'quello che ci capisce':'studente');
+function map(){const n=nxt();$('ts').textContent=tot()+' / '+LV.length*3;$('tm').textContent=Object.values(S.sv).reduce((a,b)=>a+b,0)+' €';$('rk').textContent='Ruolo: '+(done(4)?'tecnico junior':done(3)?'stagista':done(2)?'aiutante esperto':done(1)?'aiutante del laboratorio':done(0)?'quello che ci capisce':'studente');
  $('ct').hidden=!n;if(n){$('ct').textContent=(tot()?'Continua: ':'Comincia: ')+n.n;$('ct').onclick=()=>info(n)}
- $('boards').innerHTML=TP.map((t,i)=>{const o=open(i),T=tot();return `<section class="bd ${o?'':'lk'}"><h2>Tappa ${i+1}: ${t[0]}</h2><p class="mu">${o?t[1]:!done(i-1)?`Si apre quando hai completato la tappa ${i}${T<t[2]?` e raccolto ${t[2]} stelle`:''}.`:`Servono ${t[2]} stelle, ne hai ${T}. Rigioca un livello per migliorarlo.`}</p><div class="pcb" data-t="${i}"></div></section>`}).join('')+`<section class="bd lk"><h2>Tappa 5: Stagista</h2><p class="mu">In costruzione. Troppe richieste a voce: arriva il sistema di ticket.</p><p>&nbsp;</p></section>`;
+ $('boards').innerHTML=TP.map((t,i)=>{const o=open(i),T=tot();return `<section class="bd ${o?'':'lk'}"><h2>Tappa ${i+1}: ${t[0]}</h2><p class="mu">${o?t[1]:!done(i-1)?`Si apre quando hai completato la tappa ${i}${T<t[2]?` e raccolto ${t[2]} stelle`:''}.`:`Servono ${t[2]} stelle, ne hai ${T}. Rigioca un livello per migliorarlo.`}</p><div class="pcb" data-t="${i}"></div></section>`}).join('')+`<section class="bd lk"><h2>Tappa 6: Sistemista</h2><p class="mu">In costruzione. Il server, i backup, e un’emergenza vera.</p><p>&nbsp;</p></section>`;
  lay()}
 function lay(){const n=nxt();for(const el of document.querySelectorAll('.pcb')){const t=+el.dataset.t,L=of(t),W=el.clientWidth;if(!W)continue;const c=Math.min(L.length,W<440?3:W<760?4:6),RH=142,rows=Math.ceil(L.length/c);el.style.height=rows*RH+'px';
   const P=L.map((l,i)=>{const y=i/c|0,x=i%c,k=y%2?c-1-x:x;return[W*(k+.5)/c,y*RH+45]});let g='';
@@ -96,7 +103,7 @@ const goals=(l,r)=>`<ul class="goal">${[['Problema risolto',''],['Tempo',`entro 
 const show=h=>{$('dl').firstElementChild.innerHTML=h;if(!$('dl').open)$('dl').showModal()};
 function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p><p class="mu">Come si guadagnano le tre stelle. Il tempo è quello del gioco: scorre solo quando fai qualcosa, quindi leggi con calma.</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
 function play(l){cur=l;hud={min:0,eur:0};$('dl').close();$('map').hidden=true;$('play').hidden=false;$('ln').textContent=l.n;meter();for(const k in F)F[k].el.hidden=k!=l.f;let f=F[l.f];if(!f){const el=document.createElement('iframe');el.title='Livello';el.src=l.f+'.html';f=F[l.f]={el,ok:0};$('fr').append(el);setTimeout(()=>{if(!f.ok)$('ld').textContent='Il livello ci mette più del previsto. Controlla la connessione, poi torna alla mappa e riprova.'},12000)}if(f.ok)go()}
-const post=(f,o)=>f.el.contentWindow.postMessage({a404:1,...o},'*'),go=()=>post(F[cur.f],{t:'load',a:cur.a,build:S.build,kn:S.kn,mute:S.mute});
+const post=(f,o)=>f.el.contentWindow.postMessage({a404:1,...o},'*'),go=()=>post(F[cur.f],{t:'load',a:cur.a,build:S.build,kn:S.kn,mute:S.mute,first:!ns(cur)});
 function meter(){const l=cur,a=hud.min>l.tm,b=hud.eur>l.te;$('mm').className='mt'+(a?' x':'');$('mm').innerHTML=SV+`<span class="wd">Tempo</span> ${hud.min} / ${l.tm} min`;$('me').className='mt'+(b?' x':'');$('me').innerHTML=SV+`<span class="wd">Spesa</span> ${hud.eur}${l.te?' / '+l.te:''} €`}
 function back(){cur=null;$('dl').close();$('play').hidden=true;$('map').hidden=false;map()}
 function end(d){const l=cur,s=[1,d.min<=l.tm?1:0,d.eur<=l.te?1:0],sv=Math.max(0,Math.round(l.q-d.eur-d.min*.5)),k=s.filter(Boolean).length,o0=TP.map((t,i)=>open(i)),old=ns(l);
