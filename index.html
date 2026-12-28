@@ -41,7 +41,7 @@ dialog h2{font-size:27px;font-weight:800;line-height:1.1;font-stretch:112%}#dl>d
 #fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}#ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
 @media(max-width:600px){#bar{gap:10px;padding:6px 10px}#bar strong{font-size:0}#bar .mt{font-size:14px;gap:4px}#bar .mt svg{width:16px}#snd{padding:4px 9px;font-size:13px}#bk{padding:4px 12px}#bar button{min-height:44px}.nd{width:98px;margin-left:-49px}.bd{padding:16px 8px 8px}.bd h2,.bd>p{padding-inline:8px}.st b{font-size:25px}}
 </style>
-<div id="map"><header><div><h1 id="lg">Aula 404</h1><p id="rk"></p></div><div class="st"><b id="ts"></b>stelle</div><div class="st"><b id="tm"></b>risparmiati alla scuola</div></header><main id="boards"></main></div>
+<div id="map"><header><div><h1 id="lg">Aula 404</h1><p id="rk"></p></div><div class="st"><b id="ts"></b>stelle</div><div class="st"><b id="tm"></b>risparmiati alla scuola</div><button class="go" id="ct"></button></header><main id="boards"></main></div>
 <div id="play" hidden><div id="bar"><button id="bk">Mappa</button><strong id="ln"></strong><span class="mt" id="mm"></span><span class="mt" id="me"></span><button id="snd">Suoni sì</button></div><div id="fr"><p id="ld">Preparo il laboratorio…</p></div></div>
 <dialog id="dl"><div></div></dialog>
 <script>
@@ -50,9 +50,9 @@ const $=i=>document.getElementById(i),SV='<svg viewBox="0 0 24 24" aria-hidden="
 // id, file, argomento, nome, chi, descrizione, minuti e euro per la stella, preventivo esterno
 const TP=[['Dentro il PC','Riconosci i pezzi, monta una macchina, trova i guasti ragionando.',0],['Primi comandi','Il Prompt dei comandi, un obiettivo alla volta.',20],['Richieste vere','Nessuno ti dice quale comando usare.',34]],
 LV=[
-['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Riconosci ogni componente da quello che fa, non dal nome.',9,8,40],
-['h2',0,'hw','b','Montaggio','Sandro, tecnico','Case vuoto e un banco con pezzi giusti e sbagliati. Quello che monti lo userà qualcuno.',17,0,90],
-['h3',0,'hw','l','Il portatile','Sandro, tecnico','Stessi mestieri, forme diverse, molto meno spazio.',7,8,40],
+['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Tocca i pezzi di un PC aperto per scoprire cosa sono. Poi sette domande per vedere se te li ricordi.',9,8,40],
+['h2',0,'hw','b','Montaggio','Sandro, tecnico','Assembla un PC da zero scegliendo i pezzi compatibili, poi accendilo. Quello che monti lo userà qualcuno.',17,0,90],
+['h3',0,'hw','l','Il portatile','Sandro, tecnico','Ritrova gli stessi pezzi in un portatile, dove hanno forme diverse.',7,8,40],
 ['c0',0,'hw',0,'Tre bip','Giada, 3ªB','Il PC fa dei bip e lo schermo resta nero.',10,0,80],
 ['c1',0,'hw',1,'Si spegne','Omar, 4ªA','Parte bene, poi si spegne quando lavora sul serio.',8,0,80],
 ['c3',0,'hw',3,'Nessun segnale','Luca, 3ªA','Dopo aver spostato la scrivania il monitor non vede più il PC.',6,0,60],
@@ -77,6 +77,7 @@ const ns=l=>(S.b[l.id]||[]).filter(Boolean).length,tot=()=>LV.reduce((s,l)=>s+ns
 const free=l=>S.dev||(open(l.T)&&(of(l.T)[0]==l||ns(of(l.T)[of(l.T).indexOf(l)-1])>0)),nxt=()=>LV.find(l=>!ns(l)&&free(l));
 const save=()=>{try{localStorage.setItem('aula404-gioco',JSON.stringify(S))}catch(e){}},ss=a=>`<span class="ss">${[0,1,2].map(i=>`<span class="${a?.[i]?'y':''}">${SV}</span>`).join('')}</span>`;
 function map(){const n=nxt();$('ts').textContent=tot()+' / '+LV.length*3;$('tm').textContent=Object.values(S.sv).reduce((a,b)=>a+b,0)+' €';$('rk').textContent='Ruolo: '+(done(2)?'aiutante esperto, pronto per la rete':done(1)?'aiutante del laboratorio':done(0)?'quello che ci capisce':'studente');
+ $('ct').hidden=!n;if(n){$('ct').textContent=(tot()?'Continua: ':'Comincia: ')+n.n;$('ct').onclick=()=>info(n)}
  $('boards').innerHTML=TP.map((t,i)=>{const o=open(i),T=tot();return `<section class="bd ${o?'':'lk'}"><h2>Tappa ${i+1}: ${t[0]}</h2><p class="mu">${o?t[1]:!done(i-1)?`Si apre quando hai completato la tappa ${i}${T<t[2]?` e raccolto ${t[2]} stelle`:''}.`:`Servono ${t[2]} stelle, ne hai ${T}. Rigioca un livello per migliorarlo.`}</p><div class="pcb" data-t="${i}"></div></section>`}).join('')+`<section class="bd lk"><h2>Tappa 4: La rete</h2><p class="mu">In costruzione. PC acceso, cavo collegato, nessuna pagina si apre.</p><p>&nbsp;</p></section>`;
  lay()}
 function lay(){const n=nxt();for(const el of document.querySelectorAll('.pcb')){const t=+el.dataset.t,L=of(t),W=el.clientWidth;if(!W)continue;const c=Math.min(L.length,W<440?3:W<760?4:6),RH=142,rows=Math.ceil(L.length/c);el.style.height=rows*RH+'px';
@@ -85,7 +86,7 @@ function lay(){const n=nxt();for(const el of document.querySelectorAll('.pcb')){
   el.innerHTML=`<svg class="tr" aria-hidden="true">${g}</svg>`+L.map((l,i)=>{const f=free(l),k=ns(l);return `<button class="nd ${l==n?'now':k?'ok':''}" data-l="${l.id}" style="left:${P[i][0]}px;top:${P[i][1]-31}px" ${f?'':'disabled'} aria-label="Livello ${i+1}, ${l.n}, ${f?k+' stelle su 3':'bloccato'}"><i>${i+1}</i>${ss(S.b[l.id])}<span>${f||k?l.n:'Bloccato'}</span></button>`}).join('')}}
 const goals=(l,r)=>`<ul class="goal">${[['Problema risolto',''],['Tempo',`entro ${l.tm} min`,r&&r.min+' min'],['Soldi',l.te?`entro ${l.te} €`:'nessuna spesa inutile',r&&r.eur+' €']].map((g,i)=>`<li class="${r?r.s[i]?'y':'':S.b[l.id]?.[i]?'y':''}">${SV}<span>${g[0]}${g[1]?`<br><span class="mu">${g[1]}</span>`:''}</span><b>${g[2]||''}</b></li>`).join('')}</ul>`;
 const show=h=>{$('dl').firstElementChild.innerHTML=h;if(!$('dl').open)$('dl').showModal()};
-function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
+function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p><p class="mu">Come si guadagnano le tre stelle:</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
 function play(l){cur=l;hud={min:0,eur:0};$('dl').close();$('map').hidden=true;$('play').hidden=false;$('ln').textContent=l.n;meter();for(const k in F)F[k].el.hidden=k!=l.f;let f=F[l.f];if(!f){const el=document.createElement('iframe');el.title='Livello';el.src=l.f+'.html';f=F[l.f]={el,ok:0};$('fr').append(el);setTimeout(()=>{if(!f.ok)$('ld').textContent='Il livello ci mette più del previsto. Controlla la connessione, poi torna alla mappa e riprova.'},12000)}if(f.ok)go()}
 const post=(f,o)=>f.el.contentWindow.postMessage({a404:1,...o},'*'),go=()=>post(F[cur.f],{t:'load',a:cur.a,build:S.build,kn:S.kn,mute:S.mute});
 function meter(){const l=cur,a=hud.min>l.tm,b=hud.eur>l.te;$('mm').className='mt'+(a?' x':'');$('mm').innerHTML=SV+`${hud.min} / ${l.tm} min`;$('me').className='mt'+(b?' x':'');$('me').innerHTML=SV+`${hud.eur} / ${l.te} €`}

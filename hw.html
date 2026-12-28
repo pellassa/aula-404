@@ -25,12 +25,14 @@ h1{font-size:22px;font-weight:800;font-stretch:125%;line-height:1.05}
 #view{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2c343a,#14181b 58%,#0d0f11)}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #lab span{position:absolute;left:0;top:0;font-size:13px;font-weight:600;background:#0d0f11d9;border:1px solid var(--cy);border-radius:5px;padding:2px 7px;white-space:nowrap;pointer-events:none}
+#lab button{position:absolute;left:0;top:0;width:44px;height:44px;min-height:0;padding:0;background:none;border:0}#lab button::before{content:"";position:absolute;inset:9px;border-radius:50%;border:3px solid #fff;background:#22c3f3;box-shadow:0 0 0 0 #22c3f3aa;animation:do 1.6s ease-out infinite}@keyframes do{to{box-shadow:0 0 0 14px #22c3f300}}
 #tools{position:absolute;left:16px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mu)}#tools button{min-height:40px;background:#0d0f11cc}
 #hud{position:absolute;left:16px;top:14px;font-size:14px;color:var(--mu)}#hud b{display:block;font-size:26px;line-height:1.1;font-stretch:115%;color:var(--ink);font-variant-numeric:tabular-nums}
 #side{overflow-y:auto;border-left:1px solid var(--l);background:var(--p);padding:18px;display:grid;gap:18px;align-content:start}
 #side section{display:grid;gap:8px}h2{font-size:15px;font-weight:700}
 .say strong{display:block;font-size:14px;color:var(--cy)}.say p{font-size:17px;line-height:1.45}
 .mu{color:var(--mu);font-size:14px}
+.todo{background:#0c3646;border:1px solid var(--cy);border-radius:8px;padding:10px 14px;font-size:16px;line-height:1.4}.todo b{display:block;font-size:14px;color:var(--cy)}.fb{border:1px solid var(--no);border-radius:8px;padding:10px 14px;font-size:15px}
 .tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tray button{line-height:1.25;font-weight:600}.tray small{display:block;color:var(--mu);font-size:13px;font-weight:400}
 .sel,.sel:hover{background:var(--cy)!important;color:#04141b;border-color:var(--cy)}.sel small{color:#04303f}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-color:var(--cy)}
@@ -139,9 +141,11 @@ const say=(t,w='Sandro, tecnico')=>{S.t=t;S.who=w},up=n=>S.tr=Math.max(0,Math.mi
 function bip(f,n=1,d=.09){if(mute)return;try{ac=ac||new AudioContext();ac.resume();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d*2;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}}catch(e){}}
 const rnd=a=>a[Math.random()*a.length|0],T0=t=>[].concat(t)[0];
 const cid=()=>S.pl[S.c]??0,cs=()=>CS[cid()];
+const EX=Q.map(q=>q[0]);
 const send=(t,o={})=>{if(parent!==window)parent.postMessage({a404:1,t,...o},'*')};
 function load(d){mute=!!d.mute;const la=S.la,b=d.build;S=NEW();S.la=la;S.day=1;const k=d.a;
- if(k=='q'){S.st=1;say(Q[0][1])}
+ S.ph=1;S.seen=[];S.fb='';S.hl='';
+ if(k=='q'){S.st=1;S.ph=0;say('Questo PC è aperto e i pezzi sono separati, così li vedi tutti. Guardiamoli insieme: qui non si sbaglia e il tempo non scorre.')}
  else if(k=='b'){S.st=2;S.exp=0;say('Case vuoto. Sul banco c’è più roba del necessario: leggi le sigle e scegli. Ordinare un pezzo incompatibile costa. Puoi accendere quando vuoi, anche a metà: se qualcosa non va, il PC te lo dice a modo suo.')}
  else if(k=='l'){S.st=3;say('Portatile, visto da sotto. '+QL[0][1])}
  else{S.st=4;S.aided=[];S.inst=b?{paste:b.paste,psu:b.psu}:{paste:'paste',psu:'psuB'};S.pl=[k];openCase(0)}}
@@ -153,13 +157,15 @@ const proof=h=>{const c=cs();return S.ev.find(k=>T0(c.T[k][2](h))!=T0(c.T[k][2](
 function why(){const c=cs(),o=open().filter(h=>h!=S.act);if(!o.length)return'Le prove che hai fatto bastavano a escludere tutto il resto.';const k=Object.keys(c.T).filter(k=>!S.ev.includes(k)&&o.some(h=>T0(c.T[k][2](h))!=T0(c.T[k][2](S.act)))).sort((a,b)=>c.T[a][1]-c.T[b][1])[0];return'Buona intuizione. Per averne la certezza: poteva essere anche '+o.map(h=>'«'+c.H[h]+'»').join(' o ')+(k?`, e «${c.T[k][0]}» ti avrebbe aiutato a distinguere.`:'.')}
 const fin=()=>send('done',{min:S.min,eur:S.eur,build:S.st==2?{paste:S.inst.paste,psu:S.inst.psu}:undefined,note:S.mine?'Il PC l’avevi montato tu con un difetto: 20 € di intervento in garanzia. Rimontalo bene nel livello 2 per puntare a tre stelle.':''});
 const A={
-next(){const L=S.st==1?Q:S.st==3?QL:null;if(L&&S.i<L.length-1){S.ok=0;S.i++;say(L[S.i][1])}else fin()},
+next(){const L=S.st==1?Q:S.st==3?QL:null;if(S.st==1&&!S.ph){S.ph=1;say(Q[0][1])}else if(L&&S.i<L.length-1){S.ok=0;S.i++;say(L[S.i][1])}else fin()},
 tab(k){S.tab=k},
 exp(){S.exp=S.exp?0:1},
 part(k){
- if(S.st==1||S.st==3){const q=(S.st==1?Q:QL)[S.i];if(S.ok)return say(N[k]+': '+INFO[k]);
-  if(k==q[0]){S.ok=1;S.min++;bip(660);say(N[k]+'. Esatto: '+INFO[k])}else{S.min+=2;S.eur+=8;bip(170);say(`Hai toccato: ${N[k]}. Che cosa fa: ${INFO[k]} Non spiega quello che ti ho descritto. ${q[1]}`)}}
+ if(S.st==1&&!S.ph){if(!S.seen.includes(k))S.seen.push(k);S.last=k;bip(560);return say(N[k]+': '+INFO[k]+(S.seen.length==EX.length?' Li hai visti tutti!':''))}
+ if(S.st==1||S.st==3){const q=(S.st==1?Q:QL)[S.i];if(S.ok)return;
+  if(k==q[0]){S.ok=1;S.min++;S.fb='';S.hl='';bip(660);say('Esatto! '+N[k]+': '+INFO[k])}else{S.min+=2;S.eur+=8;bip(170);S.fb=`Quello è: ${N[k]}. ${INFO[k][0].toUpperCase()+INFO[k].slice(1)} Non è lui, riprova.`}}
  else if(S.st==2&&!S.sel&&S.inst[k])A.off(k)},
+show(){const q=(S.st==1?Q:QL)[S.i];S.min+=2;S.hl=q[0];S.fb='È quello evidenziato. Toccalo per continuare.'},
 pick(k){S.sel=S.sel==k?'':k;if(S.sel)say(TR[k].n+', '+TR[k].s+'. Dove va?')},
 slot(z){const k=S.sel,I=S.inst;if(!k)return;const p=TR[k].p,no=(t,e=0)=>{S.min+=2;S.eur+=e;bip(170);say(t+(e?` Reso e nuova spedizione: ${e} €.`:''))};
  if((p=='paste'||p=='cool'?'cpu':p)!=z)return no('Non combacia. Se devi forzare, è il posto sbagliato.');
@@ -255,7 +261,7 @@ function build(){
   const on=S.st==2?S.on:S.st<2||S.st==5||(S.st==4&&S.done);G.on=on;glow.emissiveIntensity=on?1.5:.1;pl.intensity=on?1.5:0;pl2.intensity=on?1.1:0;
   const w=S.st+'/'+S.day+'/'+S.c+S.done;if(was.w!=w){was.w=w;const f=isL()?[.12,-.32,9.5,0,0]:S.st==4&&!S.done?{gpu:[-.5,.22,8.5,-.3,-.2],ssd:[-.3,.1,7,-.6,.4],mobo:[-.3,.12,8.5,-.4,.6],ram:[-.75,.15,7.5,.1,1],cool:[-.35,.12,7,-.6,1],psu:[-.3,.1,8,-.6,-1.4]}[cs().foc]:S.st<2?[-.5,.2,HH<340?11.6:13.2,-.05,.05]:[-.42,.12,11.8,0,0];[V.ty,V.tp,V.td,V.tx,V.tyy]=f;if(cam.aspect<1)V.tyy*=.15}
   hv.visible=false;wake(2200);marks()}
- function marks(){const F=S.st==1?Q.slice(0,S.i+(S.ok?1:0)).map(q=>q[0]):S.st==3?QL.slice(0,S.i+(S.ok?1:0)).map(q=>'l_'+q[0]):[];$('lab').innerHTML=(innerWidth<720?F.slice(-1):F).map(k=>`<span data-m="${k=='ram'?'ram1':k}">${N[base(k)]}</span>`).join('')}
+ function marks(){const dot=k=>`<button data-m="${S.st==3?'l_'+k:k=='ram'?'ram1':k}" data-a="part" data-k="${k}" aria-label="${S.hl?'Pezzo evidenziato':'Pezzo da scoprire'}"></button>`;if(S.st==1&&!S.ph){$('lab').innerHTML=(innerWidth<720?S.seen.filter(k=>k==S.last):S.seen).map(k=>`<span data-m="${k=='ram'?'ram1':k}">${N[k]}</span>`).join('')+EX.filter(k=>!S.seen.includes(k)).map(dot).join('');return}const F=S.st==1?Q.slice(0,S.i+(S.ok?1:0)).map(q=>q[0]):S.st==3?QL.slice(0,S.i+(S.ok?1:0)).map(q=>'l_'+q[0]):[];$('lab').innerHTML=(innerWidth<720?F.slice(-1):F).map(k=>`<span data-m="${k=='ram'?'ram1':k}">${N[base(k)]}</span>`).join('')+(S.hl&&!S.ok?dot(S.hl):'')}
  const cv=rn.domElement;let W=1,HH=1;const ro=new ResizeObserver(()=>{W=$('view').clientWidth;HH=$('view').clientHeight;rn.setSize(W,HH,false);cam.aspect=W/HH;cam.updateProjectionMatrix();wake(500)});ro.observe($('view'));
  const v3=new T.Vector3();let last=0;
  function loop(t){requestAnimationFrame(loop);const spin=G.on&&!calm;if(t>awake&&!spin)return;const dt=Math.min(.05,(t-last)/1000);last=t;const e=calm?1:1-Math.exp(-dt*7);
@@ -264,7 +270,7 @@ function build(){
   V.y+=(V.ty-V.y)*e;V.p+=(V.tp-V.p)*e;V.d+=(V.td-V.d)*e;V.x+=(V.tx-V.x)*e;V.yy+=(V.tyy-V.yy)*e;
   const d=V.d*Math.max(1,1.02/cam.aspect);cam.position.set(V.x+Math.sin(V.y)*Math.cos(V.p)*d,V.yy+Math.sin(V.p)*d,Math.cos(V.y)*Math.cos(V.p)*d);cam.lookAt(V.x,V.yy,0);
   if(hv.visible)hv.update();rn.render(sc,cam);
-  const used=[];for(const s of $('lab').children){v3.setFromMatrixPosition(P[s.dataset.m].matrixWorld).project(cam);const w=s.offsetWidth;let x=Math.max(4,Math.min(W-w-4,(v3.x*.5+.5)*W-w/2)),y=(-v3.y*.5+.5)*HH-12;for(let n=0;n<8&&used.some(u=>Math.abs(u[1]-y)<27&&x<u[0]+u[2]+4&&u[0]<x+w+4);n++)y+=27;used.push([x,y,w]);s.style.transform=`translate(${x}px,${y}px)`}}
+  const used=[];for(const s of $('lab').children){v3.setFromMatrixPosition(P[s.dataset.m].matrixWorld);if(s.dataset.m=='mobo'){v3.x+=.95;v3.y-=.75}v3.project(cam);const w=s.offsetWidth;if(s.tagName=='BUTTON'){s.style.transform=`translate(${Math.max(0,Math.min(W-44,(v3.x*.5+.5)*W-22))}px,${Math.max(0,Math.min(HH-44,(-v3.y*.5+.5)*HH-22))}px)`;continue}let x=Math.max(4,Math.min(W-w-4,(v3.x*.5+.5)*W-w/2)),y=(-v3.y*.5+.5)*HH-12;for(let n=0;n<8&&used.some(u=>Math.abs(u[1]-y)<27&&x<u[0]+u[2]+4&&u[0]<x+w+4);n++)y+=27;used.push([x,y,w]);s.style.transform=`translate(${x}px,${y}px)`}}
  requestAnimationFrame(loop);
  // puntatore
  const rc=new T.Raycaster(),m2=new T.Vector2(),pt=new Map();let mv=0,pd=0;
@@ -286,9 +292,12 @@ const bt=(a,k,t,c='',x='')=>`<button data-a="${a}" data-k="${k}" class="${c}" ${
 function render(){
  const f=document.activeElement?.dataset||{},fa=f.a,fk=f.k,st=Math.max(1,S.st);
  let b=`<section class="say" aria-live="polite"><strong>${S.who}</strong><p>${S.t}</p></section>`;const go=t=>bt('next','n',t,'go');
- $('tools').innerHTML=(S.st<2?bt('exp','e',S.exp?'Ricomponi':'Separa i pezzi'):'')+'<span>Trascina per ruotare, rotella per lo zoom</span>';$('hud').innerHTML='';
+ const W=innerWidth<720?'qui sopra':'qui accanto',L0=Object.keys(S.inst||{}),ful=['mobo','cpu','cool','ram','gpu','ssd','psu'].every(x=>S.inst[x]);
+ const todo=S.st==1&&!S.ph?(S.seen.length<EX.length?`Tocca i cerchi sul PC ${W} per scoprire i pezzi. Te ne mancano ${EX.length-S.seen.length}.`:'Ora vediamo se te li ricordi.'):S.st==1||S.st==3?(S.ok?'':`Di quale pezzo parla Sandro? Toccalo nel ${S.st==1?'PC':'portatile'} ${W}.`):S.st==2?(S.won&&S.on&&ful?'Il PC parte: consegnalo, oppure cambia ancora qualcosa.':S.sel?`Ora scegli dove va: tocca il riquadro azzurro ${W}, o uno dei posti qui sotto.`:!L0.length?'Scegli un pezzo dal banco. Conviene partire dalla scheda madre: gli altri si montano lì.':ful?'Hai montato tutto: premi Accendi.':'Scegli il prossimo pezzo dal banco. Attento alle sigle.'):S.done?'':!S.ev.length?'Scopri la causa del guasto. Comincia da una prova: ognuna costa minuti.':'Hai capito? Premi Intervieni accanto alla causa. Se no, fai un’altra prova.';
+ if(todo)b+=`<p class="todo rq"><b>Che cosa fare</b>${todo}</p>`;if(S.fb&&!S.ok)b+=`<p class="fb">${S.fb}</p>`;
+ $('tools').innerHTML=(S.st<2?bt('exp','e',S.exp?'Ricomponi':'Separa i pezzi'):'')+'<span>Trascina per ruotare</span>';$('hud').innerHTML='';
  if(S.st==0)b+=go('Inizia');
- if(S.st==1||S.st==3){const L=S.st==1?Q:QL;$('hud').innerHTML=`Indizio<b>${S.i+1} di ${L.length}</b>`;if(S.ok)b+=go(S.i<L.length-1?'Prossimo indizio':'Concludi il livello');
+ if(S.st==1||S.st==3){const L=S.st==1?Q:QL;$('hud').innerHTML=S.ph?`Domanda<b>${S.i+1} di ${L.length}</b>`:`Scoperti<b>${S.seen.length} di ${EX.length}</b>`;if(!S.ph&&S.seen.length==EX.length)b+=go('Mettiti alla prova');if(S.ph&&!S.ok&&!S.hl)b+=bt('show','s','Non lo so, mostramelo (2 min)');if(S.ok)b+=go(S.i<L.length-1?'Prossima domanda':'Concludi il livello');
   if(S.st==3)b+=`<p class="mu">Scollega sempre la batteria per prima. Se è gonfia non toccarla: serve un tecnico.</p>`;
   if(!G)b+=`<section><h2>Pezzi</h2><div class="chips">${[...new Set(L.map(q=>q[0]).concat('mobo'))].sort().map(k=>bt('part',k,N[k])).join('')}</div></section>`}
  if(S.st==2){const L=Object.keys(TR).filter(k=>!S.inst[TR[k].p]),full=S.won&&S.on&&S.scr.includes('Avvio del');
@@ -310,7 +319,7 @@ function render(){
  $('side').innerHTML=b;const mn=$('man');if(mn)mn.ontoggle=()=>{S.mo=mn.open?1:0};
  if(fa){const e=[...document.querySelectorAll('[data-a]')].find(x=>x.dataset.a==fa&&x.dataset.k==fk)||document.querySelector('.go');e?.focus({preventScroll:true})}
  G?.sync();send('hud',{min:S.min,eur:S.eur})}
-addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A[a](b.dataset.k);render();if(!['exp','test','hyp','aid','fix','tab'].includes(a)){$('side').scrollTop=0;if(innerWidth<720){const y=$('view').offsetTop;scrollTo({top:Math.min(scrollY,0)})}}});
+addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A[a](b.dataset.k);render();if(!['exp','show','test','hyp','aid','fix','tab'].includes(a)){$('side').scrollTop=0;if(innerWidth<720){const y=$('view').offsetTop;scrollTo({top:Math.min(scrollY,0)})}}});
 intro();S.st=1;
 document.documentElement.classList.toggle('emb',parent!==window);
 try{G=build()}catch(e){G=null;console.warn(e);$('hud').textContent='Il 3D non è disponibile su questo browser: usa i pulsanti.'}
