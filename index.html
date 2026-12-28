@@ -39,7 +39,7 @@ dialog h2{font-size:27px;font-weight:800;line-height:1.1;font-stretch:112%}#dl>d
 #play{height:100%;display:grid;grid-template-rows:auto 1fr}#bar{display:flex;gap:8px 18px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--l);background:var(--bg)}#bar strong{flex:1;font-size:17px;line-height:1.2}
 .mt{display:flex;gap:7px;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}.mt svg{width:20px}.mt path{fill:var(--cy)}.mt.x{color:var(--no)}.mt.x path{fill:#38434a}
 #fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}#ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
-@media(max-width:600px){#bar{gap:10px;padding:6px 10px}#bar strong{font-size:0}#bar .mt{font-size:14px;gap:4px}#bar .mt svg{width:16px}#snd{padding:4px 9px;font-size:13px}#bk{padding:4px 12px}#bar button{min-height:44px}.nd{width:98px;margin-left:-49px}.bd{padding:16px 8px 8px}.bd h2,.bd>p{padding-inline:8px}.st b{font-size:25px}}
+@media(max-width:600px){.wd{display:none}#bar{gap:10px;padding:6px 10px}#bar strong{font-size:0}#bar .mt{font-size:14px;gap:4px}#bar .mt svg{width:16px}#snd{padding:4px 9px;font-size:13px}#bk{padding:4px 12px}#bar button{min-height:44px}.nd{width:98px;margin-left:-49px}.bd{padding:16px 8px 8px}.bd h2,.bd>p{padding-inline:8px}.st b{font-size:25px}}
 </style>
 <div id="map"><header><div><h1 id="lg">Aula 404</h1><p id="rk"></p></div><div class="st"><b id="ts"></b>stelle</div><div class="st"><b id="tm"></b>risparmiati alla scuola</div><button class="go" id="ct"></button></header><main id="boards"></main></div>
 <div id="play" hidden><div id="bar"><button id="bk">Mappa</button><strong id="ln"></strong><span class="mt" id="mm"></span><span class="mt" id="me"></span><button id="snd">Suoni sì</button></div><div id="fr"><p id="ld">Preparo il laboratorio…</p></div></div>
@@ -50,27 +50,27 @@ const $=i=>document.getElementById(i),SV='<svg viewBox="0 0 24 24" aria-hidden="
 // id, file, argomento, nome, chi, descrizione, minuti e euro per la stella, preventivo esterno
 const TP=[['Dentro il PC','Riconosci i pezzi, monta una macchina, trova i guasti ragionando.',0],['Primi comandi','Il Prompt dei comandi, un obiettivo alla volta.',20],['Richieste vere','Nessuno ti dice quale comando usare.',34]],
 LV=[
-['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Tocca i pezzi di un PC aperto per scoprire cosa sono. Poi sette domande per vedere se te li ricordi.',9,8,40],
-['h2',0,'hw','b','Montaggio','Sandro, tecnico','Assembla un PC da zero scegliendo i pezzi compatibili, poi accendilo. Quello che monti lo userà qualcuno.',17,0,90],
-['h3',0,'hw','l','Il portatile','Sandro, tecnico','Ritrova gli stessi pezzi in un portatile, dove hanno forme diverse.',7,8,40],
+['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Tocca i pezzi di un PC aperto per scoprire cosa sono. Poi sette domande per vedere se te li ricordi.',12,16,40],
+['h2',0,'hw','b','Montaggio','Sandro, tecnico','Assembla un PC da zero scegliendo i pezzi compatibili, poi accendilo. Quello che monti lo userà qualcuno.',20,0,90],
+['h3',0,'hw','l','Il portatile','Sandro, tecnico','Ritrova gli stessi pezzi in un portatile, dove hanno forme diverse.',9,16,40],
 ['c0',0,'hw',0,'Tre bip','Giada, 3ªB','Il PC fa dei bip e lo schermo resta nero.',10,0,80],
-['c1',0,'hw',1,'Si spegne','Omar, 4ªA','Parte bene, poi si spegne quando lavora sul serio.',8,0,80],
+['c1',0,'hw',1,'Si spegne','Omar, 4ªA','Parte bene, poi si spegne quando lavora sul serio.',9,0,80],
 ['c3',0,'hw',3,'Nessun segnale','Luca, 3ªA','Dopo aver spostato la scrivania il monitor non vede più il PC.',6,0,60],
 ['c6',0,'hw',6,'La chiavetta','Marta, 3ªB','La presentazione è lì dentro, ma non si apre.',5,0,50],
 ['c7',0,'hw',7,'Fermo all’1%','Davide, 5ªA','Il portatile non si carica più.',6,0,70],
-['c5',0,'hw',5,'Ora sbagliata','Prof. Riva','L’orologio si sballa ogni notte.',6,0,50],
-['c4',0,'hw',4,'Lentissimo','Sara, 4ªB','Un minuto per aprire una cartella.',6,0,90],
-['c8',0,'hw',8,'Schermata blu','Elena, segreteria','Blocchi casuali, due o tre volte al giorno.',8,0,110],
+['c5',0,'hw',5,'Ora sbagliata','Prof. Riva','L’orologio si sballa ogni notte.',7,0,50],
+['c4',0,'hw',4,'Lentissimo','Sara, 4ªB','Un minuto per aprire una cartella.',7,0,90],
+['c8',0,'hw',8,'Schermata blu','Elena, segreteria','Blocchi casuali, due o tre volte al giorno.',10,0,110],
 ['c2',0,'hw',2,'8 minuti','Prof.ssa Conti','PC morto e verifica da proiettare. Il tempo stavolta è vero.',8,0,120],
-['t0',1,'term',0,'Orientati','Sandro, tecnico','Dove sei, che cosa c’è, come ti sposti.',8,0,30],
-['t1',1,'term',1,'Ordina','Prof.ssa Conti','Creare, spostare, rinominare, copiare.',9,0,30],
-['t2',1,'term',2,'Cerca','Elena, segreteria','Trovare un file, e trovare una parola dentro un file.',8,0,40],
-['t3',1,'term',3,'Attributi','Sandro, tecnico','File che non si vedono e file che non si cancellano.',13,0,40],
-['t4',1,'term',4,'Processi','Marta, 3ªB','Chiudere un programma che non risponde.',6,0,40],
-['t5',1,'term',5,'Utenti','Sandro, tecnico','Chi sei, e che cosa ti è permesso.',8,0,40],
-['r0',2,'term',6,'File sparito','Giada, 3ªB','La relazione c’era ieri sera. La consegna è tra mezz’ora.',12,0,90],
-['r1',2,'term',7,'PC bloccato','Omar, 4ªA','Lentissimo, e con una tesina aperta e non salvata.',20,0,110],
-['r2',2,'term',8,'Accesso negato','Prof. Riva','Deve inserire i voti e non riesce a salvare.',15,0,130]
+['t0',1,'term',0,'Orientati','Sandro, tecnico','Dove sei, che cosa c’è, come ti sposti.',12,0,30],
+['t1',1,'term',1,'Ordina','Prof.ssa Conti','Creare, spostare, rinominare, copiare.',12,0,30],
+['t2',1,'term',2,'Cerca','Elena, segreteria','Trovare un file, e trovare una parola dentro un file.',10,0,40],
+['t3',1,'term',3,'Attributi','Sandro, tecnico','File che non si vedono e file che non si cancellano.',15,0,40],
+['t4',1,'term',4,'Processi','Marta, 3ªB','Chiudere un programma che non risponde.',9,0,40],
+['t5',1,'term',5,'Utenti','Sandro, tecnico','Chi sei, e che cosa ti è permesso.',10,0,40],
+['r0',2,'term',6,'File sparito','Giada, 3ªB','La relazione c’era ieri sera. La consegna è tra mezz’ora.',16,0,90],
+['r1',2,'term',7,'PC bloccato','Omar, 4ªA','Lentissimo, e con una tesina aperta e non salvata.',25,0,110],
+['r2',2,'term',8,'Accesso negato','Prof. Riva','Deve inserire i voti e non riesce a salvare.',18,0,130]
 ].map(([id,T,f,a,n,w,d,tm,te,q])=>({id,T,f,a,n,w,d,tm,te,q}));
 let S={v:1,b:{},sv:{},build:null,kn:[],mute:0,dev:0,g:[]},cur=null,F={},hud={min:0,eur:0},taps=0;
 const ns=l=>(S.b[l.id]||[]).filter(Boolean).length,tot=()=>LV.reduce((s,l)=>s+ns(l),0),of=t=>LV.filter(l=>l.T==t),done=t=>of(t).every(l=>ns(l)>0),open=t=>S.dev||t==0||(done(t-1)&&tot()>=TP[t][2]);
@@ -86,10 +86,10 @@ function lay(){const n=nxt();for(const el of document.querySelectorAll('.pcb')){
   el.innerHTML=`<svg class="tr" aria-hidden="true">${g}</svg>`+L.map((l,i)=>{const f=free(l),k=ns(l);return `<button class="nd ${l==n?'now':k?'ok':''}" data-l="${l.id}" style="left:${P[i][0]}px;top:${P[i][1]-31}px" ${f?'':'disabled'} aria-label="Livello ${i+1}, ${l.n}, ${f?k+' stelle su 3':'bloccato'}"><i>${i+1}</i>${ss(S.b[l.id])}<span>${f||k?l.n:'Bloccato'}</span></button>`}).join('')}}
 const goals=(l,r)=>`<ul class="goal">${[['Problema risolto',''],['Tempo',`entro ${l.tm} min`,r&&r.min+' min'],['Soldi',l.te?`entro ${l.te} €`:'nessuna spesa inutile',r&&r.eur+' €']].map((g,i)=>`<li class="${r?r.s[i]?'y':'':S.b[l.id]?.[i]?'y':''}">${SV}<span>${g[0]}${g[1]?`<br><span class="mu">${g[1]}</span>`:''}</span><b>${g[2]||''}</b></li>`).join('')}</ul>`;
 const show=h=>{$('dl').firstElementChild.innerHTML=h;if(!$('dl').open)$('dl').showModal()};
-function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p><p class="mu">Come si guadagnano le tre stelle:</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
+function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p><p class="mu">Come si guadagnano le tre stelle. Il tempo è quello del gioco: scorre solo quando fai qualcosa, quindi leggi con calma.</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
 function play(l){cur=l;hud={min:0,eur:0};$('dl').close();$('map').hidden=true;$('play').hidden=false;$('ln').textContent=l.n;meter();for(const k in F)F[k].el.hidden=k!=l.f;let f=F[l.f];if(!f){const el=document.createElement('iframe');el.title='Livello';el.src=l.f+'.html';f=F[l.f]={el,ok:0};$('fr').append(el);setTimeout(()=>{if(!f.ok)$('ld').textContent='Il livello ci mette più del previsto. Controlla la connessione, poi torna alla mappa e riprova.'},12000)}if(f.ok)go()}
 const post=(f,o)=>f.el.contentWindow.postMessage({a404:1,...o},'*'),go=()=>post(F[cur.f],{t:'load',a:cur.a,build:S.build,kn:S.kn,mute:S.mute});
-function meter(){const l=cur,a=hud.min>l.tm,b=hud.eur>l.te;$('mm').className='mt'+(a?' x':'');$('mm').innerHTML=SV+`${hud.min} / ${l.tm} min`;$('me').className='mt'+(b?' x':'');$('me').innerHTML=SV+`${hud.eur} / ${l.te} €`}
+function meter(){const l=cur,a=hud.min>l.tm,b=hud.eur>l.te;$('mm').className='mt'+(a?' x':'');$('mm').innerHTML=SV+`<span class="wd">Tempo</span> ${hud.min} / ${l.tm} min`;$('me').className='mt'+(b?' x':'');$('me').innerHTML=SV+`<span class="wd">Spesa</span> ${hud.eur}${l.te?' / '+l.te:''} €`}
 function back(){cur=null;$('dl').close();$('play').hidden=true;$('map').hidden=false;map()}
 function end(d){const l=cur,s=[1,d.min<=l.tm?1:0,d.eur<=l.te?1:0],sv=Math.max(0,Math.round(l.q-d.eur-d.min*.5)),k=s.filter(Boolean).length,o0=TP.map((t,i)=>open(i)),old=ns(l);
  if(k>=old)S.b[l.id]=s;S.sv[l.id]=Math.max(S.sv[l.id]||0,sv);if(d.build)S.build=d.build;if(d.kn)S.kn=d.kn;save();const un=TP.findIndex((t,i)=>open(i)&&!o0[i]),n=LV[LV.indexOf(l)+1],can=n&&free(n);

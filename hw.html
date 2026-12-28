@@ -32,7 +32,16 @@ h1{font-size:22px;font-weight:800;font-stretch:125%;line-height:1.05}
 #side section{display:grid;gap:8px}h2{font-size:15px;font-weight:700}
 .say strong{display:block;font-size:14px;color:var(--cy)}.say p{font-size:17px;line-height:1.45}
 .mu{color:var(--mu);font-size:14px}
-.todo{background:#0c3646;border:1px solid var(--cy);border-radius:8px;padding:10px 14px;font-size:16px;line-height:1.4}.todo b{display:block;font-size:14px;color:var(--cy)}.fb{border:1px solid var(--no);border-radius:8px;padding:10px 14px;font-size:15px}
+.todo{background:#0c3646;border:1px solid var(--cy);border-radius:8px;padding:10px 14px;font-size:16px;line-height:1.4}.todo b{display:block;font-size:14px;color:var(--cy)}.fb2{border:1px solid var(--mu);border-radius:8px;padding:10px 14px;font-size:15px;background:var(--p2)}
+.sp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-weight:700}.sp li{border-top:5px solid var(--l);padding-top:5px;color:var(--mu)}.sp .on{border-color:var(--cy);color:var(--ink)}.sp .ok{border-color:#1a6d89}
+.te{min-height:52px;align-items:center}.ev .q{color:var(--mu);font-size:14px}.ev.nw{border-color:var(--cy);animation:nw 1s}@keyframes nw{from{background:#0c5a75}}
+.ca{display:flex;flex-wrap:wrap;gap:6px}.ca li{border:1px solid var(--l);border-radius:6px;padding:4px 9px;font-size:14px}.ca .out{color:var(--mu);text-decoration:line-through}
+.rc{display:grid;gap:8px;font-size:14px;color:var(--mu)}.rc strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.cu{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;font-weight:600}.cu i{flex:none;width:20px;height:20px;border:2px solid var(--mu);border-radius:50%}.cu.pk{border-color:var(--cy);background:#0c3646}.cu.pk i{border:6px solid var(--cy)}.cu small{display:block;font-weight:400;color:var(--mu)}
+.cta{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:14px 18px 18px;background:var(--p);border-top:1px solid var(--l);display:grid;gap:8px}.cta>button{width:100%;text-align:center;min-height:50px;font-weight:700}.cta .mu{text-align:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{text-align:center;font-size:14px;padding:6px}
+.go:disabled{opacity:1;background:var(--p2);border-color:var(--l);color:var(--mu)}
+@media(max-width:719px){#app.tk #view{height:25svh}.cta{bottom:0;margin:0 -16px -40px;padding:12px 16px}}
+.fb{border:1px solid var(--no);border-radius:8px;padding:10px 14px;font-size:15px}
 .tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tray button{line-height:1.25;font-weight:600}.tray small{display:block;color:var(--mu);font-size:13px;font-weight:400}
 .sel,.sel:hover{background:var(--cy)!important;color:#04141b;border-color:var(--cy)}.sel small{color:#04303f}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-color:var(--cy)}
@@ -49,11 +58,6 @@ details{border:1px solid var(--l);border-radius:8px;padding:10px 12px}summary{cu
 #view{position:sticky;top:0;height:43vh;height:43svh;z-index:2;border-bottom:1px solid var(--l)}#side{border:0;padding:14px 16px 40px;min-height:76vh;overflow:visible}#tools{left:10px;bottom:8px}#tools span{display:none}#hud{left:12px;top:8px}#hud b{font-size:20px}}
 .ev strong{display:block;font-weight:600;font-size:16px;margin-top:4px}.ev .te span:first-child{color:var(--mu);font-size:14px}
 .hy div{display:flex;gap:8px}.hy .qt{background:none;border-color:transparent;color:var(--mu)}.hy .qt:hover{border-color:var(--l)}.hy{grid-template-columns:1fr auto;min-height:62px}.hy small{color:var(--mu);font-weight:400;font-size:13px;text-align:right}.hy.out small{max-width:190px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs button{text-align:center;font-weight:700}.tabs small{font-weight:400;color:var(--mu)}.tabs .now{border-color:var(--cy);box-shadow:inset 0 -3px 0 var(--cy)}
-.tk .hid{display:none!important}.tk .say{position:sticky;top:-18px;margin:-18px -18px 0;padding:16px 18px 12px;background:var(--p);z-index:1;border-bottom:1px solid var(--l);min-height:128px;align-content:start}
-#side.tk{gap:14px}#side section{align-content:start}.ev .te{display:flex}.ev .te span{display:inline}
-@media(min-width:1040px){#app.tk{grid-template-columns:minmax(0,1fr) minmax(660px,60%)}#side.tk{grid-template-columns:1fr 1fr;column-gap:20px}#side.tk>.say,#side.tk>.rq{grid-column:1/-1}.tk .tabs{display:none}.tk .hid{display:grid!important}.tk .say{min-height:104px}}
-@media(max-width:719px){#app.tk #view{height:24svh}.tk .say{top:24svh;margin:-14px -16px 0;padding:12px 16px;min-height:112px}.tk .say p{font-size:16px}}
 </style>
 <div id="app">
 <div id="view"><div id="lab"></div><div id="hud"></div><div id="tools"></div></div>
@@ -73,64 +77,64 @@ const TR={mobo:{p:'mobo',n:'Scheda madre',s:'LGA1700, DDR5'},cpuA:{p:'cpu',n:'CP
 const ZN={mobo:'Fondo del case',cpu:'Zoccolo CPU',ram:'Slot DIMM',ssd:'Slot M.2',gpu:'Slot PCIe x16',psu:'Vano in basso'};
 const FA={psu:['Nessun segno di vita.','','Senza alimentatore non arriva corrente a nessuno.'],cpu:['Le ventole girano.\nSchermo nero.','CPU','Senza processore nessuno esegue il programma di avvio.'],ram:['Le ventole girano.\nBip, bip, bip…','DRAM','Senza RAM il controllo iniziale si ferma: non c’è posto dove lavorare.'],gpu:['Le ventole girano.\nMonitor: nessun segnale','VGA','Questa CPU non ha grafica integrata: senza scheda video nessuno disegna lo schermo.'],cool:['Avvio…\nCPU 71 °C\nCPU 94 °C\nCPU 100 °C\nSpegnimento di protezione','','Senza dissipatore la temperatura sale in pochi secondi e il PC si protegge spegnendosi.'],ssd:['CPU     ok\nRAM     32 GB ok\nVideo   ok\nDisco   non trovato\n\nNessun dispositivo di avvio','BOOT','L’hardware funziona, ma il sistema operativo stava sull’SSD.']};
 // ticket: ogni ipotesi prevede un risultato per ogni prova. Il motore confronta, il giocatore ragiona.
-const cur=(a,b,s,off)=>({a,b,s,off});
+const cur=(a,b,s,off)=>({a,b,s,off,m:5});
 const CS=[
 {w:'Giada, 3ªB',q:'Da ieri il PC non parte. Fa dei bip e lo schermo resta nero. Dentro ci sono due banchi di RAM, li ho montati io la settimana scorsa.',foc:'ram',
  man:['Codici acustici di questa scheda: 3 bip corti, problema di memoria. 1 lungo e 2 corti, problema video. Ogni produttore usa codici suoi.','Il PC parte anche con un solo banco, in uno qualunque dei due slot.','Se un pezzo sano sembra guasto, può essere guasto il posto in cui è montato.'],
  H:{A:'Banco A guasto',B:'Banco B guasto',1:'Slot 1 guasto',2:'Slot 2 guasto',v:'Scheda video guasta'},
- T:{bip:['Ascolta i bip con tutto montato',1,h=>h=='v'?'1 bip lungo e 2 corti':'3 bip corti, ripetuti'],...Object.fromEntries(['A1','A2','B1','B2'].map(c=>[c,[`Solo il banco ${c[0]}, nello slot ${c[1]}`,4,h=>h=='v'?'Non parte: 1 bip lungo e 2 corti':c.includes(h)?'Non parte: 3 bip corti':'Parte normalmente']]))},
+ T:{bip:['Ascolta i bip con tutto montato',1,h=>h=='v'?'1 bip lungo e 2 corti':'3 bip corti, ripetuti'],...Object.fromEntries(['A1','A2','B1','B2'].map(c=>[c,[`Accendi solo con il banco ${c[0]}, slot ${c[1]}`,3,h=>h=='v'?'Non parte: 1 bip lungo e 2 corti':c.includes(h)?'Non parte: 3 bip corti':'Parte normalmente']]))},
  fix:{A:'Sostituito il banco A.',B:'Sostituito il banco B.',1:'Usato solo lo slot 2, scheda madre segnalata in garanzia.',2:'Usato solo lo slot 1, scheda madre segnalata in garanzia.'},cost:60,
  end:'Avevo quasi comprato una scheda video nuova. Grazie.'},
 {w:'Omar, 4ªA',foc:'cool',
  man:['Il calore va dalla CPU alla pasta, poi al metallo, poi all’aria. Il punto in cui il percorso si interrompe decide quanto in fretta sale la temperatura.','Il metallo del dissipatore è una riserva: finché è freddo assorbe calore. Se il calore non riesce nemmeno ad arrivarci, la riserva non serve.','Un alimentatore al limite cede quando sale la richiesta di watt, a prescindere dalla temperatura.','A 100 °C la CPU si protegge spegnendo il PC.'],
  H:{paste:'Manca la pasta termica',dust:'Dissipatore pieno di polvere',fan:'Ventola della CPU ferma',psu:'Alimentatore insufficiente'},
- T:{idle:['Lascialo acceso senza fare niente, 10 minuti',10,h=>({paste:['Resta acceso. Si assesta a 54 °C',cur(30,54,.5)],dust:['Resta acceso. Si assesta a 47 °C',cur(30,47,2)],fan:['Resta acceso. Sale piano fino a 88 °C',cur(30,88,4)],psu:['Resta acceso. Si assesta a 36 °C',cur(30,36,2)]})[h]],
- cpu:['Metti sotto sforzo solo la CPU',5,h=>({paste:['Si spegne dopo 6 secondi, a 100 °C',cur(38,130,.12,.02)],dust:['Si spegne dopo 4 minuti, a 100 °C',cur(38,125,3,.8)],fan:['Si spegne dopo 70 secondi, a 100 °C',cur(38,130,.9,.23)],psu:['Resta acceso. Si assesta a 71 °C',cur(38,71,1)]})[h]],
- gpu:['Avvia un gioco pesante',5,h=>({paste:['Si spegne dopo 9 secondi, CPU a 100 °C',cur(38,125,.15,.03)],dust:['Si spegne dopo 5 minuti, CPU a 100 °C',cur(38,115,3.6,.97)],fan:['Si spegne dopo 95 secondi, CPU a 100 °C',cur(38,125,1.3,.32)],psu:['Si spegne di colpo dopo 40 secondi, CPU a 52 °C',cur(38,60,.6,.13)]})[h]],
+ T:{idle:['Lascialo acceso senza fare niente',4,h=>({paste:['Resta acceso. Si assesta a 54 °C',cur(30,54,.5)],dust:['Resta acceso. Si assesta a 47 °C',cur(30,47,2)],fan:['Resta acceso. Sale piano fino a 88 °C',cur(30,88,4)],psu:['Resta acceso. Si assesta a 36 °C',cur(30,36,2)]})[h]],
+ cpu:['Metti sotto sforzo solo la CPU',3,h=>({paste:['Si spegne dopo 6 secondi, a 100 °C',cur(38,130,.12,.02)],dust:['Si spegne dopo 4 minuti, a 100 °C',cur(38,125,3,.8)],fan:['Si spegne dopo 70 secondi, a 100 °C',cur(38,130,.9,.23)],psu:['Resta acceso. Si assesta a 71 °C',cur(38,71,1)]})[h]],
+ gpu:['Avvia un gioco pesante',3,h=>({paste:['Si spegne dopo 9 secondi, CPU a 100 °C',cur(38,125,.15,.03)],dust:['Si spegne dopo 5 minuti, CPU a 100 °C',cur(38,115,3.6,.97)],fan:['Si spegne dopo 95 secondi, CPU a 100 °C',cur(38,125,1.3,.32)],psu:['Si spegne di colpo dopo 40 secondi, CPU a 52 °C',cur(38,60,.6,.13)]})[h]],
  rpm:['Leggi i giri della ventola',1,h=>h=='fan'?'0 giri al minuto':'1.850 giri al minuto'],
- air:['Senti l’aria che esce dal dissipatore',2,h=>({fan:'Nessun flusso',dust:'Flusso debolissimo'})[h]||'Flusso forte, aria tiepida']},
+ air:['Senti l’aria che esce dal dissipatore',1,h=>({fan:'Nessun flusso',dust:'Flusso debolissimo'})[h]||'Flusso forte, aria tiepida']},
  fix:{paste:'Tolto il dissipatore, messa la pasta, rimontato.',dust:'A PC spento e scollegato, pulite le alette.',fan:'Sostituita la ventola.',psu:'Montato un alimentatore da 650 W.'},cost:45,
  end:'Due ore di fila senza spegnersi. Sei un grande.'},
 {w:'Prof.ssa Conti',q:'Il computer della cattedra è morto, nessuna luce. Tra 8 minuti ho la verifica da proiettare. Puoi guardarlo tu?',foc:'psu',lim:8,
  man:['Segui la corrente nell’ordine: presa, ciabatta, cavo, alimentatore, scheda madre, pulsante.','La spia di standby sulla scheda madre è accesa se l’alimentatore riceve corrente e funziona, anche a PC spento.','Una prova con un pezzo sicuramente buono dice molto più di una prova con un pezzo sconosciuto.'],
  H:{cia:'Ciabatta senza corrente',cav:'Cavo di alimentazione rotto',psu:'Alimentatore guasto',btn:'Pulsante di accensione rotto'},
- T:{lam:['Attacca una lampada alla stessa ciabatta',1,h=>h=='cia'?'La lampada resta spenta':'La lampada si accende'],cav:['Prova questo cavo su un PC che funziona, a un’altra presa',3,h=>h=='cav'?'Quel PC non si accende':'Quel PC si accende'],buo:['Collega il PC a un’altra presa con un cavo buono',3,h=>h=='cia'||h=='cav'?'Il PC si accende':'Il PC resta spento'],spi:['Apri il case e guarda la spia di standby, senza cambiare niente',4,h=>h=='btn'?'Spia accesa':'Spia spenta']},
+ T:{lam:['Attacca una lampada alla stessa ciabatta',1,h=>h=='cia'?'La lampada resta spenta':'La lampada si accende'],cav:['Prova questo cavo su un PC che funziona, a un’altra presa',2,h=>h=='cav'?'Quel PC non si accende':'Quel PC si accende'],buo:['Collega il PC a un’altra presa con un cavo buono',2,h=>h=='cia'||h=='cav'?'Il PC si accende':'Il PC resta spento'],spi:['Apri il case e guarda la spia di standby, senza cambiare niente',3,h=>h=='btn'?'Spia accesa':'Spia spenta']},
  fix:{cia:'Riaccesa la ciabatta: l’interruttore era stato urtato.',cav:'Sostituito il cavo.',psu:'Montato un alimentatore di scorta.',btn:'Collegato il pulsante di riavvio al posto di quello rotto.'},cost:70,
  end:'Funziona. La prossima volta chiamo direttamente te.'},
 {w:'Luca, 3ªA',q:'Ho spostato la scrivania e ricollegato tutto. Il PC si accende, le ventole girano, ma il monitor dice «nessun segnale».',foc:'gpu',
  man:['Il segnale fa un percorso: scheda video, cavo, ingresso del monitor. Il monitor mostra solo l’ingresso selezionato.','Una CPU senza grafica integrata non manda niente alle uscite video della scheda madre.','Un portatile che funziona è un ottimo generatore di segnale: se lui si vede, da lì in poi è tutto a posto.'],
  H:{inp:'Ingresso sbagliato sul monitor',cav:'Cavo video rotto',por:'Cavo nella porta sbagliata del PC',gpu:'Scheda video guasta'},
- T:{lap:['Collega un portatile a questo monitor, con questo cavo',2,h=>h=='inp'||h=='cav'?'Nessun segnale':'Si vede il portatile'],lap2:['Collega un portatile con un altro cavo, stesso ingresso',3,h=>h=='inp'?'Nessun segnale':'Si vede il portatile'],ret:['Guarda dietro al PC dove entra il cavo',1,h=>h=='por'?'Uscita accanto alle porte USB, in alto':'Uscita sulla scheda orizzontale, più in basso'],men:['Apri il menu del monitor e confronta con la presa usata',1,h=>h=='inp'?'Menu: HDMI 2. Cavo: HDMI 1':'Menu: HDMI 1. Cavo: HDMI 1']},
+ T:{lap:['Collega un portatile a questo monitor, con questo cavo',2,h=>h=='inp'||h=='cav'?'Nessun segnale':'Si vede il portatile'],lap2:['Collega un portatile con un altro cavo, stesso ingresso',2,h=>h=='inp'?'Nessun segnale':'Si vede il portatile'],ret:['Guarda dietro al PC dove entra il cavo',1,h=>h=='por'?'Uscita accanto alle porte USB, in alto':'Uscita sulla scheda orizzontale, più in basso'],men:['Apri il menu del monitor e confronta con la presa usata',1,h=>h=='inp'?'Menu: HDMI 2. Cavo: HDMI 1':'Menu: HDMI 1. Cavo: HDMI 1']},
  fix:{inp:'Selezionato HDMI 1 dal menu.',cav:'Sostituito il cavo.',por:'Spostato il cavo sulla scheda video.',gpu:'Sostituita la scheda video.'},cost:40,
  end:'Eccolo! E io che stavo per rismontare tutto.'},
 {w:'Sara, 4ªB',q:'Il PC è diventato lentissimo. Ci mette un minuto ad aprire una cartella. Non so da quando.',foc:'ssd',
  man:['Un PC è lento quanto la sua risorsa più in difficoltà. Leggi i numeri di tutte prima di decidere.','Se la CPU si scalda troppo abbassa la propria frequenza per proteggersi.','Un SSD sano copia a centinaia o migliaia di MB al secondo. I settori riallocati sono celle guaste già sostituite: se aumentano, il disco sta cedendo.'],
  H:{ram:'RAM esaurita da troppi programmi',bg:'Un programma nascosto occupa la CPU',hot:'CPU rallentata dal calore',ssd:'SSD che sta cedendo',ful:'Disco pieno'},
- T:{tm:['Leggi l’uso della CPU',1,h=>({bg:'97% a 4,1 GHz, con tutte le finestre chiuse',hot:'34% a 0,8 GHz, su 4,5 possibili'})[h]||'11% a 4,1 GHz'],mem:['Leggi l’uso della RAM',1,h=>h=='ram'?'15,8 GB usati su 16':'5,9 GB usati su 16'],lib:['Leggi lo spazio libero',1,h=>h=='ful'?'2 GB liberi su 1.000':'540 GB liberi su 1.000'],cop:['Copia un file da 1 GB',3,h=>({ssd:'Si blocca di continuo, 4 MB al secondo',ful:'Copia finita, poi avviso di spazio quasi esaurito'})[h]||'Copia finita in un attimo, 1.900 MB al secondo'],sma:['Leggi lo stato di salute del disco',2,h=>h=='ssd'?'Settori riallocati: 2.318, ieri 1.904':'Settori riallocati: 0']},
+ T:{tm:['Leggi l’uso della CPU',1,h=>({bg:'97% a 4,1 GHz, con tutte le finestre chiuse',hot:'34% a 0,8 GHz, su 4,5 possibili'})[h]||'11% a 4,1 GHz'],mem:['Leggi l’uso della RAM',1,h=>h=='ram'?'15,8 GB usati su 16':'5,9 GB usati su 16'],lib:['Leggi lo spazio libero',1,h=>h=='ful'?'2 GB liberi su 1.000':'540 GB liberi su 1.000'],cop:['Copia un file da 1 GB',2,h=>({ssd:'Si blocca di continuo, 4 MB al secondo',ful:'Copia finita, poi avviso di spazio quasi esaurito'})[h]||'Copia finita in un attimo, 1.900 MB al secondo'],sma:['Leggi lo stato di salute del disco',2,h=>h=='ssd'?'Settori riallocati: 2.318, ieri 1.904':'Settori riallocati: 0']},
  fix:{ram:'Chiusi 74 schede e tre programmi all’avvio.',bg:'Terminato il processo, disinstallato il programma, fatta una scansione.',hot:'Pulito il dissipatore e rifatta la pasta.',ssd:'Prima copiati i dati, poi sostituito l’SSD.',ful:'Spostati i video su un disco esterno.'},cost:80,
  end:'Sembra nuovo. Ero convinta di doverlo buttare.'},
 {w:'Prof. Riva',q:'L’orologio di questo PC è sempre sbagliato. Lo correggo la sera, la mattina è da rifare. E qualche sito non si apre.',foc:'mobo',
  man:['A PC scollegato, ora e impostazioni della scheda madre sono tenute in vita da una pila a bottone da 3 volt.','I siti sicuri controllano la data: se è molto sbagliata, il certificato risulta non valido.','Quanto è sbagliata l’ora dice già molto: un’ora precisa, qualche minuto e sette anni hanno cause diverse.'],
  H:{cmo:'Pila della scheda madre scarica',fus:'Fuso orario sbagliato',syn:'Sincronizzazione dell’ora disattivata',mob:'Orologio della scheda madre guasto'},
- T:{dif:['Confronta con l’ora esatta',1,h=>({fus:'Un’ora esatta di differenza',syn:'11 minuti di differenza'})[h]||'Sette anni di differenza'],ria:['Correggi l’ora e riavvia senza staccare la corrente',2,h=>h=='mob'?'Ora di nuovo azzerata':'Ora conservata'],sta:['Correggi l’ora, stacca la corrente 10 minuti, riaccendi',10,h=>h=='cmo'||h=='mob'?'Ora di nuovo azzerata':'Ora conservata'],vol:['Misura la pila con il tester',3,h=>h=='cmo'?'1,9 volt':'3,1 volt']},
+ T:{dif:['Confronta con l’ora esatta',1,h=>({fus:'Un’ora esatta di differenza',syn:'11 minuti di differenza'})[h]||'Sette anni di differenza'],ria:['Correggi l’ora e riavvia senza staccare la corrente',2,h=>h=='mob'?'Ora di nuovo azzerata':'Ora conservata'],sta:['Correggi l’ora, stacca la corrente per un po’, riaccendi',4,h=>h=='cmo'||h=='mob'?'Ora di nuovo azzerata':'Ora conservata'],vol:['Misura la pila con il tester',2,h=>h=='cmo'?'1,9 volt':'3,1 volt']},
  fix:{cmo:'Cambiata la pila: una CR2032 da pochi euro.',fus:'Impostato il fuso di Roma.',syn:'Riattivata la sincronizzazione automatica.',mob:'Sostituita la scheda madre.'},cost:30,
  end:'Due anni che la correggo a mano. Due anni.'},
 {w:'Marta, 3ªB',q:'Ho la presentazione su una chiavetta e questo PC non me la apre. Ti prego dimmi che non ho perso tutto.',foc:'mobo',
  man:['Prima regola: finché non sai cosa succede, non formattare. Formattare cancella l’accesso ai file.','Se il sistema suona quando inserisci qualcosa, il collegamento elettrico c’è. Se poi non compare un’icona, il problema è più in alto.','Windows assegna a ogni disco una lettera e deve conoscere il suo formato. I formati usati da Linux, di solito, non li legge.'],
  H:{chi:'Chiavetta guasta',por:'Porta USB guasta',let:'Nessuna lettera assegnata al disco',fs:'Formato che Windows non legge'},
- T:{mou:['Collega un mouse alla stessa porta',1,h=>h=='por'?'Il mouse non si muove':'Il mouse funziona'],alt:['Prova la chiavetta in un’altra porta',1,h=>({chi:'Nessuna reazione',por:'Si apre normalmente',let:'Suono di collegamento, ma niente si apre',fs:'Suono di collegamento, ma niente si apre'})[h]],apc:['Prova la chiavetta su un altro PC Windows',3,h=>({chi:'Nessuna reazione',fs:'«Formattare il disco prima di usarlo?»'})[h]||'Si apre normalmente'],ges:['Apri Gestione disco con la chiavetta nella porta di prima',2,h=>({let:'Disco da 64 GB, NTFS, nessuna lettera',fs:'Disco da 64 GB, partizione sconosciuta'})[h]||'Nessun disco in più']},
+ T:{mou:['Collega un mouse alla stessa porta',1,h=>h=='por'?'Il mouse non si muove':'Il mouse funziona'],alt:['Prova la chiavetta in un’altra porta',1,h=>({chi:'Nessuna reazione',por:'Si apre normalmente',let:'Suono di collegamento, ma niente si apre',fs:'Suono di collegamento, ma niente si apre'})[h]],apc:['Prova la chiavetta su un altro PC Windows',2,h=>({chi:'Nessuna reazione',fs:'«Formattare il disco prima di usarlo?»'})[h]||'Si apre normalmente'],ges:['Apri Gestione disco con la chiavetta nella porta di prima',2,h=>({let:'Disco da 64 GB, NTFS, nessuna lettera',fs:'Disco da 64 GB, partizione sconosciuta'})[h]||'Nessun disco in più']},
  fix:{chi:'La chiavetta non risponde più. Recuperata una vecchia copia dalla posta: ora Marta sa cos’è un backup.',por:'Usata un’altra porta, quella guasta è stata segnalata.',let:'Assegnata la lettera E.',fs:'Aperta su un PC Linux e copiati i file. Niente formattazione.'},cost:15,
  end:'Presentazione salva. Da oggi ne tengo due copie.'},
 {w:'Davide, 5ªA',q:'Il portatile resta all’1% anche attaccato alla presa. Se stacco il cavo si spegne.',foc:'lap',
  man:['Un portatile chiede una certa potenza. Un caricatore più debole può alimentarlo male o non caricarlo affatto, anche se il connettore entra.','Le batterie si consumano: dopo molti cicli conservano solo una parte della carica originale.','Per separare caricatore e portatile, scambiane uno alla volta con uno sicuramente buono.'],
  H:{car:'Caricatore guasto',wat:'Caricatore troppo debole',por:'Connettore di ricarica consumato',bat:'Batteria a fine vita'},
- T:{eti:['Leggi le etichette',1,h=>h=='wat'?'Caricatore 20 W. Portatile 65 W':'Caricatore 65 W. Portatile 65 W'],pro:['Usa questo caricatore su un portatile identico',3,h=>({car:'Non carica',wat:'Avviso: caricatore lento'})[h]||'Carica normalmente'],buo:['Usa un caricatore buono da 65 W su questo portatile',3,h=>({por:'Carica solo se tieni fermo il connettore',bat:'Collegato, ma resta all’1%'})[h]||'Carica normalmente'],rap:['Leggi il rapporto della batteria',2,h=>h=='bat'?'Capacità 6% dell’originale, 1.140 cicli':'Capacità 88% dell’originale, 210 cicli']},
+ T:{eti:['Leggi le etichette',1,h=>h=='wat'?'Caricatore 20 W. Portatile 65 W':'Caricatore 65 W. Portatile 65 W'],pro:['Usa questo caricatore su un portatile identico',2,h=>({car:'Non carica',wat:'Avviso: caricatore lento'})[h]||'Carica normalmente'],buo:['Usa un caricatore buono da 65 W su questo portatile',2,h=>({por:'Carica solo se tieni fermo il connettore',bat:'Collegato, ma resta all’1%'})[h]||'Carica normalmente'],rap:['Leggi il rapporto della batteria',2,h=>h=='bat'?'Capacità 6% dell’originale, 1.140 cicli':'Capacità 88% dell’originale, 210 cicli']},
  fix:{car:'Sostituito il caricatore.',wat:'Era il caricatore del telefono. Ritrovato quello giusto.',por:'Mandato a riparare il connettore.',bat:'Sostituita la batteria.'},cost:50,
  end:'Finalmente posso cambiare banco.'},
 {w:'Elena, segreteria',q:'Schermata blu, due o tre volte al giorno, senza un orario preciso. Ogni volta perdo quello che stavo scrivendo.',foc:'ram',
  man:['Un guasto casuale si affronta cercando cosa hanno in comune i blocchi: temperatura, data del primo episodio, attività in corso.','La modalità provvisoria carica solo il minimo indispensabile. Se lì il problema sparisce, sospetta di ciò che non è stato caricato.','Un driver è il programma che fa parlare il sistema con un pezzo. Se è difettoso può bloccare tutto.'],
  H:{ram:'RAM difettosa',drv:'Driver video difettoso',hot:'Surriscaldamento',ssd:'SSD con errori'},
- T:{log:['Cerca nel registro il primo blocco',2,h=>h=='drv'?'20 minuti dopo un aggiornamento del driver video':'Nessuna modifica nei giorni prima'],tmp:['Leggi la temperatura registrata prima dei blocchi',2,h=>h=='hot'?'98 °C, 97 °C, 99 °C':'58 °C, 61 °C, 55 °C'],pro:['Lavora due ore in modalità provvisoria',120,h=>h=='drv'||h=='hot'?'Nessun blocco':'Un blocco'],mem:['Lancia il test della memoria',40,h=>h=='ram'?'14 errori':'0 errori'],sma:['Leggi lo stato di salute del disco',2,h=>h=='ssd'?'312 errori di lettura':'0 errori di lettura']},
+ T:{log:['Cerca nel registro il primo blocco',2,h=>h=='drv'?'20 minuti dopo un aggiornamento del driver video':'Nessuna modifica nei giorni prima'],tmp:['Leggi la temperatura registrata prima dei blocchi',2,h=>h=='hot'?'98 °C, 97 °C, 99 °C':'58 °C, 61 °C, 55 °C'],pro:['Fai lavorare il PC in modalità provvisoria',4,h=>h=='drv'||h=='hot'?'Nessun blocco':'Un blocco'],mem:['Lancia il test della memoria',4,h=>h=='ram'?'14 errori':'0 errori'],sma:['Leggi lo stato di salute del disco',2,h=>h=='ssd'?'312 errori di lettura':'0 errori di lettura']},
  fix:{ram:'Sostituito il banco difettoso.',drv:'Ripristinata la versione precedente del driver.',hot:'Pulite ventole e filtri.',ssd:'Copiati i dati, sostituito l’SSD.'},cost:65,
  end:'Tre giorni senza blocchi. E adesso salvo ogni cinque minuti.'}];
 const qOf=i=>i==1?(S.act=='paste'||S.mine?'Uso il PC che hai montato tu. Parte bene, ma quando ci lavoro sul serio si spegne da solo.':'Il mio PC parte bene, ma quando ci lavoro sul serio si spegne da solo.'):CS[i].q;
@@ -148,7 +152,7 @@ function load(d){mute=!!d.mute;const la=S.la,b=d.build;S=NEW();S.la=la;S.day=1;c
  if(k=='q'){S.st=1;S.ph=0;say('Questo PC è aperto e i pezzi sono separati, così li vedi tutti. Guardiamoli insieme: qui non si sbaglia e il tempo non scorre.')}
  else if(k=='b'){S.st=2;S.exp=0;say('Case vuoto. Sul banco c’è più roba del necessario: leggi le sigle e scegli. Ordinare un pezzo incompatibile costa. Puoi accendere quando vuoi, anche a metà: se qualcosa non va, il PC te lo dice a modo suo.')}
  else if(k=='l'){S.st=3;say('Portatile, visto da sotto. '+QL[0][1])}
- else{S.st=4;S.aided=[];S.inst=b?{paste:b.paste,psu:b.psu}:{paste:'paste',psu:'psuB'};S.pl=[k];openCase(0)}}
+ else{S.st=4;S.step='p';S.pk='';S.new='';S.mo=k==0?1:0;S.inst=b?{paste:b.paste,psu:b.psu}:{paste:'paste',psu:'psuB'};S.pl=[k];openCase(0)}}
 function openCase(i){S.c=i;const id=cid(),c=CS[id],I=S.inst;let K=Object.keys(c.H).filter(h=>h!='v'&&h!=S.la[id]);
  if(id==1){S.mine=!I.paste||I.psu=='psuA'?1:0;K=!I.paste?['paste']:I.psu=='psuA'?['psu']:['dust','fan'];if(S.mine)S.eur=20}
  S.act=rnd(K);S.la[id]=S.act;say(qOf(id),c.w)}
@@ -158,7 +162,6 @@ function why(){const c=cs(),o=open().filter(h=>h!=S.act);if(!o.length)return'Le 
 const fin=()=>send('done',{min:S.min,eur:S.eur,build:S.st==2?{paste:S.inst.paste,psu:S.inst.psu}:undefined,note:S.mine?'Il PC l’avevi montato tu con un difetto: 20 € di intervento in garanzia. Rimontalo bene nel livello 2 per puntare a tre stelle.':''});
 const A={
 next(){const L=S.st==1?Q:S.st==3?QL:null;if(S.st==1&&!S.ph){S.ph=1;say(Q[0][1])}else if(L&&S.i<L.length-1){S.ok=0;S.i++;say(L[S.i][1])}else fin()},
-tab(k){S.tab=k},
 exp(){S.exp=S.exp?0:1},
 part(k){
  if(S.st==1&&!S.ph){if(!S.seen.includes(k))S.seen.push(k);S.last=k;bip(560);return say(N[k]+': '+INFO[k]+(S.seen.length==EX.length?' Li hai visti tutti!':''))}
@@ -167,7 +170,7 @@ part(k){
  else if(S.st==2&&!S.sel&&S.inst[k])A.off(k)},
 show(){const q=(S.st==1?Q:QL)[S.i];S.min+=2;S.hl=q[0];S.fb='È quello evidenziato. Toccalo per continuare.'},
 pick(k){S.sel=S.sel==k?'':k;if(S.sel)say(TR[k].n+', '+TR[k].s+'. Dove va?')},
-slot(z){const k=S.sel,I=S.inst;if(!k)return;const p=TR[k].p,no=(t,e=0)=>{S.min+=2;S.eur+=e;bip(170);say(t+(e?` Reso e nuova spedizione: ${e} €.`:''))};
+slot(z){const k=S.sel,I=S.inst;if(!k)return;const p=TR[k].p,no=(t,e=0)=>{S.min+=1;S.eur+=e;bip(170);say(t+(e?` Reso e nuova spedizione: ${e} €.`:''))};
  if((p=='paste'||p=='cool'?'cpu':p)!=z)return no('Non combacia. Se devi forzare, è il posto sbagliato.');
  if(z!='mobo'&&z!='psu'&&!I.mobo)return no('Quello slot sta sulla scheda madre, che non è ancora montata.');
  if(k=='cpuB')return no('AM5 ha 1718 contatti, questo zoccolo ne ha 1700 disposti in altro modo. Non entra. La sigla dello zoccolo deve coincidere.',10);
@@ -182,17 +185,16 @@ power(){const I=S.inst;S.min++;S.sel='';S.on=0;S.led='';if(!I.mobo){S.scr='Nessu
  if(k){S.on=k=='psu'||k=='cool'?0:1;S.scr=FA[k][0];S.led=FA[k][1];k=='ram'?bip(900,3,.12):bip(150,1,.3);const n=!S.fa.includes(k);if(n){S.fa.push(k);up(2)}return say(FA[k][2]+(n?' Segnatelo: lo rivedrai.':''))}
  S.on=1;S.scr='CPU     ok\nRAM     32 GB DDR5 ok\nVideo   ok\nDisco   1 TB ok\n\nAvvio del sistema…';bip(520);setTimeout(()=>bip(780,1,.2),150);if(!S.won){S.won=1;up(10)}
  say('Parte. A riposo un PC consuma poco e scalda poco: per sapere se regge bisogna farlo lavorare. Lo consegniamo a Omar, vediamo.')},
-test(k){if(S.done||S.ev.includes(k))return;const c=cs(),t=c.T[k];S.ev.push(k);S.min+=t[1];S.h='';bip(440);
- if(c.lim&&S.min>c.lim&&S.min-t[1]<=c.lim){up(-3);say('È suonata. Comincio con la verifica alla lavagna, tu continua pure.',c.w)}
- else say('Risultato registrato. Se hai capito, intervieni. Se no, un’altra prova può chiarire.')},
-hyp(h){if(S.out[h]=='!')return;if(S.out[h])delete S.out[h];else S.out[h]='x'},
-aid(){const c=cs();S.tab='i';if(!S.ev.length)return say('Parti da una prova qualunque, meglio se costa poco. Poi ne parliamo.');
- S.min+=2;const h=Object.keys(c.H).find(x=>x!=S.act&&(!S.out[x]||S.out[x]=='x')&&!S.aided.includes(x)&&proof(x));
- if(h){const k=proof(h);S.out[h]=k;S.aided.push(h);say(`Guarda «${c.T[k][0]}». Se fosse «${c.H[h]}» avresti visto: ${T0(c.T[k][2](h))}. Invece: ${T0(c.T[k][2](S.act))}. Quindi quella puoi toglierla.`)}
- else{const o=open();say(o.length==1?'Con i risultati che hai resta una sola possibilità. Rileggili: ci sei.':`Con questi risultati non si può ancora distinguere tra ${o.map(x=>'«'+c.H[x]+'»').join(' e ')}. Serve un’altra prova.`)}},
-fix(h){const c=cs();
+test(k){if(S.done||S.ev.includes(k))return;const c=cs(),t=c.T[k];S.ev.push(k);S.min+=t[1];S.new=k;S.fb='';bip(440);
+ if(c.lim&&S.min>c.lim&&S.min-t[1]<=c.lim)S.fb='È suonata la campanella: la professoressa comincia alla lavagna. Tu puoi finire con calma.'},
+step(k){S.step=k;S.fb='';S.pk='';S.new=''},
+cau(h){if(S.out[h])return;S.pk=S.pk==h?'':h;S.fb=''},
+aid(){const c=cs();S.min++;const h=Object.keys(c.H).find(x=>x!=S.act&&!S.out[x]&&proof(x));S.pk='';
+ if(h){const k=proof(h);S.out[h]='x';S.fb=`Guarda la prova «${c.T[k][0]}». Con «${c.H[h]}» avresti visto: ${T0(c.T[k][2](h))}. Tu invece hai visto: ${T0(c.T[k][2](S.act))}. Quindi quella causa si può escludere.`}
+ else{const o=open();S.fb=o.length==1?'Le prove che hai fatto lasciano una sola causa possibile. Rileggi i risultati: ci sei.':`Per ora i risultati vanno bene per ${o.length} cause diverse: ${o.map(x=>'«'+c.H[x]+'»').join(', ')}. Ti serve un’altra prova.`}},
+fix(){const c=cs(),h=S.pk;if(!h)return;S.pk='';S.fb='';
  if(h==S.act){S.done=1;bip(520);setTimeout(()=>bip(780,1,.2),150);say(c.end,c.w)}
- else{const k=proof(h);S.out[h]='!';S.eur+=c.cost;S.min+=10;bip(140,2);say(`Intervento fatto, ${c.cost} € e 10 minuti, ma il problema è identico: era sano.`+(k?` Lo diceva già la prova «${c.T[k][0]}»: ${T0(c.T[k][2](S.act))}.`:' Con le prove fatte finora non potevi esserne sicuro.'))}}
+ else{const k=proof(h);S.out[h]='!';S.eur+=c.cost;S.min+=5;bip(140,2);S.fb=`Non era questo: il problema c’è ancora. Hai speso ${c.cost} € e 5 minuti.`+(k?` Lo diceva la prova «${c.T[k][0]}»: ${T0(c.T[k][2](S.act))}.`:' Con le prove fatte finora non si poteva sapere.')}}
 };
 function intro(){say('Questo è un PC da officina, smontato a mezz’aria così vedi tutto. Io ti descrivo un fatto, tu mi indichi il pezzo responsabile. Trascina per girarci intorno.')}
 // ================= 3D =================
@@ -293,8 +295,8 @@ function render(){
  const f=document.activeElement?.dataset||{},fa=f.a,fk=f.k,st=Math.max(1,S.st);
  let b=`<section class="say" aria-live="polite"><strong>${S.who}</strong><p>${S.t}</p></section>`;const go=t=>bt('next','n',t,'go');
  const W=innerWidth<720?'qui sopra':'qui accanto',L0=Object.keys(S.inst||{}),ful=['mobo','cpu','cool','ram','gpu','ssd','psu'].every(x=>S.inst[x]);
- const todo=S.st==1&&!S.ph?(S.seen.length<EX.length?`Tocca i cerchi sul PC ${W} per scoprire i pezzi. Te ne mancano ${EX.length-S.seen.length}.`:'Ora vediamo se te li ricordi.'):S.st==1||S.st==3?(S.ok?'':`Di quale pezzo parla Sandro? Toccalo nel ${S.st==1?'PC':'portatile'} ${W}.`):S.st==2?(S.won&&S.on&&ful?'Il PC parte: consegnalo, oppure cambia ancora qualcosa.':S.sel?`Ora scegli dove va: tocca il riquadro azzurro ${W}, o uno dei posti qui sotto.`:!L0.length?'Scegli un pezzo dal banco. Conviene partire dalla scheda madre: gli altri si montano lì.':ful?'Hai montato tutto: premi Accendi.':'Scegli il prossimo pezzo dal banco. Attento alle sigle.'):S.done?'':!S.ev.length?'Scopri la causa del guasto. Comincia da una prova: ognuna costa minuti.':'Hai capito? Premi Intervieni accanto alla causa. Se no, fai un’altra prova.';
- if(todo)b+=`<p class="todo rq"><b>Che cosa fare</b>${todo}</p>`;if(S.fb&&!S.ok)b+=`<p class="fb">${S.fb}</p>`;
+ const todo=S.st==1&&!S.ph?(S.seen.length<EX.length?`Tocca i cerchi sul PC ${W} per scoprire i pezzi. Te ne mancano ${EX.length-S.seen.length}.`:'Ora vediamo se te li ricordi.'):S.st==1||S.st==3?(S.ok?'':`Di quale pezzo parla Sandro? Toccalo nel ${S.st==1?'PC':'portatile'} ${W}.`):S.st==2?(S.won&&S.on&&ful?'Il PC parte: consegnalo, oppure cambia ancora qualcosa.':S.sel?`Ora scegli dove va: tocca il riquadro azzurro ${W}, o uno dei posti qui sotto.`:!L0.length?'Scegli un pezzo dal banco. Conviene partire dalla scheda madre: gli altri si montano lì.':ful?'Hai montato tutto: premi Accendi.':'Scegli il prossimo pezzo dal banco. Attento alle sigle.'):S.done?'':S.step=='r'?(S.pk?'Premi il pulsante azzurro in fondo per riparare.':'Leggi che cosa hai scoperto, poi scegli la causa del guasto.'):cid()==0?(!S.ev.length?'Prima di riparare devi capire che cosa è rotto. Comincia dalla prima prova: toccala.':S.ev.length==1&&S.ev[0]=='bip'?'Tre bip corti vogliono dire memoria: lo dice il manuale, più in basso. Ma è rotto un banco o uno slot? Accendi il PC con un banco solo.':open().length>1?'Prova un’altra combinazione e confronta: quando parte e quando no?':'Hai abbastanza indizi: quale pezzo c’è sempre quando non parte? Vai a riparare.'):!S.ev.length?'Tocca una prova per vedere il risultato. A destra c’è quanto tempo richiede.':'Confronta i risultati con le cause possibili. Se hai capito vai a riparare, se no fai un’altra prova.';
+ if(todo&&S.st!=4)b+=`<p class="todo rq"><b>Che cosa fare</b>${todo}</p>`;if(S.fb&&!S.ok&&S.st!=4)b+=`<p class="fb">${S.fb}</p>`;
  $('tools').innerHTML=(S.st<2?bt('exp','e',S.exp?'Ricomponi':'Separa i pezzi'):'')+'<span>Trascina per ruotare</span>';$('hud').innerHTML='';
  if(S.st==0)b+=go('Inizia');
  if(S.st==1||S.st==3){const L=S.st==1?Q:QL;$('hud').innerHTML=S.ph?`Domanda<b>${S.i+1} di ${L.length}</b>`:`Scoperti<b>${S.seen.length} di ${EX.length}</b>`;if(!S.ph&&S.seen.length==EX.length)b+=go('Mettiti alla prova');if(S.ph&&!S.ok&&!S.hl)b+=bt('show','s','Non lo so, mostramelo (2 min)');if(S.ok)b+=go(S.i<L.length-1?'Prossima domanda':'Concludi il livello');
@@ -307,19 +309,21 @@ function render(){
   b+=`<section>${bt('power','p','Accendi',full?'':'go')}<div class="log">${S.scr||'In attesa.'}</div><div class="led">${['CPU','DRAM','VGA','BOOT'].map(x=>`<span class="${S.led==x?'x':''}"><i></i>${x}</span>`).join('')}</div><p class="mu">Le quattro spie sono sulla scheda madre: resta accesa quella del controllo fallito.</p></section>`;
   if(S.fa.length)b+=`<section><h2>Sintomi osservati: ${S.fa.length} di 6</h2><ul class="mu">${S.fa.map(k=>`<li>${FA[k][2]}</li>`).join('')}</ul></section>`;
   if(Object.keys(S.inst).length)b+=`<p class="mu">Per togliere un pezzo toccalo nel case.${G?'':' '+Object.keys(S.inst).map(k=>bt('off',k,'Togli '+N[k])).join(' ')}</p>`}
- $('side').className=$('app').className=S.st==4?'tk':'';
- if(S.st==4){const c=cs(),K=Object.keys(c.H),op=K.filter(h=>!S.out[h]).length;
-  if(S.t!=qOf(cid()))b+=`<p class="mu rq">${c.w}: «${qOf(cid())}»</p>`;
-  if(S.done)b+=`<div class="rq"><p>${c.fix[S.act]}</p><p class="mu">${why()}</p>${go('Concludi il livello')}</div>`;
-  b+=`<div class="tabs rq">${bt('tab','p',`Prove <small>${S.ev.length} di ${Object.keys(c.T).length}</small>`,S.tab=='p'?'now':'')}${bt('tab','i',`Ipotesi <small>${op} ${op==1?'aperta':'aperte'}</small>`,S.tab=='i'?'now':'')}</div>`;
-  b+=`<section class="${S.tab=='p'?'':'hid'}"><h2>Prove</h2>${Object.keys(c.T).map(k=>{const t=c.T[k],hd=`<span>${t[0]}</span><span>${t[1]} min</span>`;if(!S.ev.includes(k))return bt('test',k,hd,'te',S.done?'disabled':'');
-   const q=[].concat(t[2](S.act)),i=`<span class="te">${hd}</span><strong>${q[0]}</strong>${chart(q[1]&&{...q[1],m:t[1]})}`;return`<div class="ev">${i}</div>`}).join('')}</section>`;
-  b+=`<section class="${S.tab=='i'?'':'hid'}"><h2>Che cosa può essere?</h2>${K.map(h=>{const o=S.out[h];return `<div class="hy ${o?'out':''}"><span>${c.H[h]}</span>${o=='!'||S.done?`<small>${h==S.act?'Era questa':o=='!'?'Sostituito, ma era sano':''}</small>`:`<div>${bt('hyp',h,o?'Rimetti':'Scarta','qt',`aria-label="${o?'Rimetti':'Scarta'}: ${c.H[h]}"`)}${o?'':bt('fix',h,'Intervieni','',`aria-label="Intervieni: ${c.H[h]}"`)}</div>`}</div>`}).join('')}${S.done?'':`<p class="mu">Intervieni quando ti senti sicuro: se sbagli costa ${c.cost} € e 10 min. Scartare è solo un appunto per te, non è obbligatorio.</p>`+bt('aid','a','Ragiona con Sandro (2 min)')}
-   <details id="man" ${S.mo?'open':''}><summary>Manuale tecnico</summary><ul>${c.man.map(m=>`<li>${m}</li>`).join('')}</ul></details></section>`}
+ $('app').className=S.st==4?'tk':'';
+ if(S.st==4){const c=cs(),K=Object.keys(c.H),T=Object.keys(c.T),P1=S.step=='p'&&!S.done;
+  const res=k=>[].concat(c.T[k][2](S.act));
+  b+=S.done?`<p>${c.fix[S.act]}</p><p class="mu">${why()}</p>`+go('Concludi il livello'):`<ol class="sp"><li class="${P1?'on':'ok'}">1. Indaga</li><li class="${P1?'':'on'}">2. Ripara</li></ol>`;
+  if(todo)b+=`<p class="todo"><b>Che cosa fare</b>${todo}</p>`;if(S.fb)b+=`<p class="fb2" role="status">${S.fb}</p>`;
+  if(P1){b+=`<section><h2>Prove che puoi fare</h2>${T.map(k=>{const t=c.T[k],q=res(k);return S.ev.includes(k)?`<div class="ev ${S.new==k?'nw':''}"><span class="q">${t[0]}</span><strong>${q[0]}</strong>${chart(q[1])}</div>`:bt('test',k,`<span>${t[0]}</span><span>${t[1]} min</span>`,'te')}).join('')}</section>
+   <section><h2>Le cause possibili</h2><ul class="ca">${K.map(h=>`<li class="${S.out[h]?'out':''}">${c.H[h]}</li>`).join('')}</ul></section>
+   <details id="man" ${S.mo?'open':''}><summary>Manuale: informazioni utili</summary><ul>${c.man.map(m=>`<li>${m}</li>`).join('')}</ul></details>
+   <div class="cta">${bt('step','r','Vai a riparare',S.ev.length&&open().length==1?'go':'')}</div>`}
+  else if(!S.done){b+=(S.ev.length?`<section><h2>Che cosa hai scoperto</h2><ul class="rc">${S.ev.map(k=>`<li>${c.T[k][0]}<strong>${res(k)[0]}</strong></li>`).join('')}</ul></section>`:'')+`<section role="radiogroup" aria-label="Qual è la causa?"><h2>Qual è la causa?</h2>${K.map(h=>bt('cau',h,`<i></i><span>${c.H[h]}${S.out[h]?`<small>${S.out[h]=='!'?'Già provato: era sano':'Esclusa con Sandro'}</small>`:''}</span>`,'cu '+(S.pk==h?'pk':''),`role="radio" aria-checked="${S.pk==h}" ${S.out[h]?'disabled':''}`)).join('')}<div class="two">${bt('step','p','Torna alle prove')}${S.ev.length?bt('aid','a','Chiedi a Sandro (1 min)'):''}</div></section>
+   <div class="cta">${bt('fix','f',S.pk?'Conferma: '+c.H[S.pk]:'Scegli una causa','go',S.pk?'':'disabled')}<p class="mu">Se sbagli: ${c.cost} € e 5 min.</p></div>`}}
  $('side').innerHTML=b;const mn=$('man');if(mn)mn.ontoggle=()=>{S.mo=mn.open?1:0};
  if(fa){const e=[...document.querySelectorAll('[data-a]')].find(x=>x.dataset.a==fa&&x.dataset.k==fk)||document.querySelector('.go');e?.focus({preventScroll:true})}
  G?.sync();send('hud',{min:S.min,eur:S.eur})}
-addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A[a](b.dataset.k);render();if(!['exp','show','test','hyp','aid','fix','tab'].includes(a)){$('side').scrollTop=0;if(innerWidth<720){const y=$('view').offsetTop;scrollTo({top:Math.min(scrollY,0)})}}});
+addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A[a](b.dataset.k);render();if(!['exp','show','test','cau'].includes(a)){$('side').scrollTop=0;if(innerWidth<720){const y=$('view').offsetTop;scrollTo({top:Math.min(scrollY,0)})}}});
 intro();S.st=1;
 document.documentElement.classList.toggle('emb',parent!==window);
 try{G=build()}catch(e){G=null;console.warn(e);$('hud').textContent='Il 3D non è disponibile su questo browser: usa i pulsanti.'}
