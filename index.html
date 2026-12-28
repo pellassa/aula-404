@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Aula 404</title>
+<meta name="description" content="Gioco a livelli per imparare a fare il tecnico informatico.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0e10;--p:#16191c;--p2:#20252a;--l:#343b42;--ink:#f2f5f6;--mu:#a4afb6;--cy:#22c3f3;--no:#ff6a4d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--p2);border:1px solid var(--l);border-radius:8px;min-height:44px;padding:8px 16px}
+button:hover:not(:disabled){border-color:var(--cy)}:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.go{background:var(--cy);border-color:var(--cy);color:#04141b;font-weight:700}.mu{color:var(--mu);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#map header{max-width:1080px;margin:auto;padding:28px max(16px,3vw) 10px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800;font-stretch:125%;line-height:.95;user-select:none}
+#map header div:first-child{flex:1 1 260px}#rk{color:var(--cy);font-weight:600;margin-top:8px}
+.st{line-height:1.15}.st b{display:block;font-size:30px;font-weight:800;font-stretch:115%;font-variant-numeric:tabular-nums}
+#boards{max-width:1080px;margin:auto;padding:10px max(16px,3vw) 60px;display:grid;gap:22px}
+.bd{background:#0f1719;border:1px solid #26343a;border-radius:14px;padding:18px 18px 10px;position:relative}
+.bd h2{font-size:21px;font-weight:700;line-height:1.2}.bd.lk{opacity:.62}
+.pcb{position:relative;margin-top:8px}.pcb svg.tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tr path{fill:none;stroke-linejoin:round}.nd{position:absolute;width:112px;margin-left:-56px;display:grid;justify-items:center;gap:5px;background:none;border:0;padding:0;border-radius:10px;font-size:14px;line-height:1.2}
+.nd i{font-style:normal;display:grid;place-items:center;width:62px;height:62px;border-radius:9px;background:#1b2327;border:2px solid #43525a;font-size:23px;font-weight:800;color:var(--mu);position:relative}
+.nd i::before,.nd i::after{content:"";position:absolute;top:9px;bottom:9px;width:7px;background:repeating-linear-gradient(#5d6c74 0 5px,transparent 5px 10.5px)}.nd i::before{left:-9px}.nd i::after{right:-9px}
+.nd.ok i{background:#0c3646;border-color:var(--cy);color:var(--ink)}.nd.now i{background:var(--cy);border-color:var(--cy);color:#04141b;animation:pu 1.8s ease-in-out infinite}.nd:disabled{cursor:default;color:#71808a}.nd:disabled i{color:#5d6c74}
+@keyframes pu{50%{box-shadow:0 0 0 9px #22c3f33d}}
+.ss{display:flex;gap:2px}.ss svg{width:17px;height:17px}.ss path{fill:#2c363c}.ss .y path{fill:var(--cy)}
+dialog{background:var(--p);color:var(--ink);border:1px solid var(--l);border-radius:16px;padding:24px;width:min(460px,calc(100vw - 32px))}dialog::backdrop{background:#050708cc}
+dialog h2{font-size:27px;font-weight:800;line-height:1.1;font-stretch:112%}#dl>div{display:grid;gap:14px}
+.goal{display:grid;gap:8px}.goal li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--l);padding-top:8px}.goal svg{width:24px}.goal path{fill:#38434a}.goal .y path{fill:var(--cy)}.goal b{font-variant-numeric:tabular-nums}
+.big{display:flex;justify-content:center;gap:10px}.big svg{width:76px}.big path{fill:#2c363c}.big .y path{fill:var(--cy)}.big .y{animation:pop .45s cubic-bezier(.3,1.7,.5,1) both}.big span:nth-child(2){margin-top:-10px}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 120px}
+#play{height:100%;display:grid;grid-template-rows:auto 1fr}#bar{display:flex;gap:8px 18px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--l);background:var(--bg)}#bar strong{flex:1;font-size:17px;line-height:1.2}
+.mt{display:flex;gap:7px;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}.mt svg{width:20px}.mt path{fill:var(--cy)}.mt.x{color:var(--no)}.mt.x path{fill:#38434a}
+#fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}#ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+@media(max-width:600px){#bar{gap:10px;padding:6px 10px}#bar strong{font-size:0}#bar .mt{font-size:14px;gap:4px}#bar .mt svg{width:16px}#snd{padding:4px 9px;font-size:13px}#bk{padding:4px 12px}#bar button{min-height:44px}.nd{width:98px;margin-left:-49px}.bd{padding:16px 8px 8px}.bd h2,.bd>p{padding-inline:8px}.st b{font-size:25px}}
+</style>
+<div id="map"><header><div><h1 id="lg">Aula 404</h1><p id="rk"></p></div><div class="st"><b id="ts"></b>stelle</div><div class="st"><b id="tm"></b>risparmiati alla scuola</div></header><main id="boards"></main></div>
+<div id="play" hidden><div id="bar"><button id="bk">Mappa</button><strong id="ln"></strong><span class="mt" id="mm"></span><span class="mt" id="me"></span><button id="snd">Suoni sì</button></div><div id="fr"><p id="ld">Preparo il laboratorio…</p></div></div>
+<dialog id="dl"><div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),SV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
+// id, file, argomento, nome, chi, descrizione, minuti e euro per la stella, preventivo esterno
+const TP=[['Dentro il PC','Riconosci i pezzi, monta una macchina, trova i guasti ragionando.',0],['Primi comandi','Il Prompt dei comandi, un obiettivo alla volta.',20],['Richieste vere','Nessuno ti dice quale comando usare.',34]],
+LV=[
+['h1',0,'hw','q','Pezzo per pezzo','Sandro, tecnico','Riconosci ogni componente da quello che fa, non dal nome.',9,8,40],
+['h2',0,'hw','b','Montaggio','Sandro, tecnico','Case vuoto e un banco con pezzi giusti e sbagliati. Quello che monti lo userà qualcuno.',17,0,90],
+['h3',0,'hw','l','Il portatile','Sandro, tecnico','Stessi mestieri, forme diverse, molto meno spazio.',7,8,40],
+['c0',0,'hw',0,'Tre bip','Giada, 3ªB','Il PC fa dei bip e lo schermo resta nero.',10,0,80],
+['c1',0,'hw',1,'Si spegne','Omar, 4ªA','Parte bene, poi si spegne quando lavora sul serio.',8,0,80],
+['c3',0,'hw',3,'Nessun segnale','Luca, 3ªA','Dopo aver spostato la scrivania il monitor non vede più il PC.',6,0,60],
+['c6',0,'hw',6,'La chiavetta','Marta, 3ªB','La presentazione è lì dentro, ma non si apre.',5,0,50],
+['c7',0,'hw',7,'Fermo all’1%','Davide, 5ªA','Il portatile non si carica più.',6,0,70],
+['c5',0,'hw',5,'Ora sbagliata','Prof. Riva','L’orologio si sballa ogni notte.',6,0,50],
+['c4',0,'hw',4,'Lentissimo','Sara, 4ªB','Un minuto per aprire una cartella.',6,0,90],
+['c8',0,'hw',8,'Schermata blu','Elena, segreteria','Blocchi casuali, due o tre volte al giorno.',8,0,110],
+['c2',0,'hw',2,'8 minuti','Prof.ssa Conti','PC morto e verifica da proiettare. Il tempo stavolta è vero.',8,0,120],
+['t0',1,'term',0,'Orientati','Sandro, tecnico','Dove sei, che cosa c’è, come ti sposti.',8,0,30],
+['t1',1,'term',1,'Ordina','Prof.ssa Conti','Creare, spostare, rinominare, copiare.',9,0,30],
+['t2',1,'term',2,'Cerca','Elena, segreteria','Trovare un file, e trovare una parola dentro un file.',8,0,40],
+['t3',1,'term',3,'Attributi','Sandro, tecnico','File che non si vedono e file che non si cancellano.',13,0,40],
+['t4',1,'term',4,'Processi','Marta, 3ªB','Chiudere un programma che non risponde.',6,0,40],
+['t5',1,'term',5,'Utenti','Sandro, tecnico','Chi sei, e che cosa ti è permesso.',8,0,40],
+['r0',2,'term',6,'File sparito','Giada, 3ªB','La relazione c’era ieri sera. La consegna è tra mezz’ora.',12,0,90],
+['r1',2,'term',7,'PC bloccato','Omar, 4ªA','Lentissimo, e con una tesina aperta e non salvata.',20,0,110],
+['r2',2,'term',8,'Accesso negato','Prof. Riva','Deve inserire i voti e non riesce a salvare.',15,0,130]
+].map(([id,T,f,a,n,w,d,tm,te,q])=>({id,T,f,a,n,w,d,tm,te,q}));
+let S={v:1,b:{},sv:{},build:null,kn:[],mute:0,dev:0,g:[]},cur=null,F={},hud={min:0,eur:0},taps=0;
+const ns=l=>(S.b[l.id]||[]).filter(Boolean).length,tot=()=>LV.reduce((s,l)=>s+ns(l),0),of=t=>LV.filter(l=>l.T==t),done=t=>of(t).every(l=>ns(l)>0),open=t=>S.dev||t==0||(done(t-1)&&tot()>=TP[t][2]);
+const free=l=>S.dev||(open(l.T)&&(of(l.T)[0]==l||ns(of(l.T)[of(l.T).indexOf(l)-1])>0)),nxt=()=>LV.find(l=>!ns(l)&&free(l));
+const save=()=>{try{localStorage.setItem('aula404-gioco',JSON.stringify(S))}catch(e){}},ss=a=>`<span class="ss">${[0,1,2].map(i=>`<span class="${a?.[i]?'y':''}">${SV}</span>`).join('')}</span>`;
+function map(){const n=nxt();$('ts').textContent=tot()+' / '+LV.length*3;$('tm').textContent=Object.values(S.sv).reduce((a,b)=>a+b,0)+' €';$('rk').textContent='Ruolo: '+(done(2)?'aiutante esperto, pronto per la rete':done(1)?'aiutante del laboratorio':done(0)?'quello che ci capisce':'studente');
+ $('boards').innerHTML=TP.map((t,i)=>{const o=open(i),T=tot();return `<section class="bd ${o?'':'lk'}"><h2>Tappa ${i+1}: ${t[0]}</h2><p class="mu">${o?t[1]:!done(i-1)?`Si apre quando hai completato la tappa ${i}${T<t[2]?` e raccolto ${t[2]} stelle`:''}.`:`Servono ${t[2]} stelle, ne hai ${T}. Rigioca un livello per migliorarlo.`}</p><div class="pcb" data-t="${i}"></div></section>`}).join('')+`<section class="bd lk"><h2>Tappa 4: La rete</h2><p class="mu">In costruzione. PC acceso, cavo collegato, nessuna pagina si apre.</p><p>&nbsp;</p></section>`;
+ lay()}
+function lay(){const n=nxt();for(const el of document.querySelectorAll('.pcb')){const t=+el.dataset.t,L=of(t),W=el.clientWidth;if(!W)continue;const c=Math.min(L.length,W<440?3:W<760?4:6),RH=142,rows=Math.ceil(L.length/c);el.style.height=rows*RH+'px';
+  const P=L.map((l,i)=>{const y=i/c|0,x=i%c,k=y%2?c-1-x:x;return[W*(k+.5)/c,y*RH+45]});let g='';
+  for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],on=ns(L[i-1])>0,d=b==y?`M${a} ${b}H${x}`:`M${a} ${b}l${a>W/2?1:-1} 0h${(a>W/2?1:-1)*(W/c*.36)}l${(a>W/2?1:-1)*9} 9V${y-9}l${(a>W/2?-1:1)*9} 9H${x}`;for(const o of[-7,0,7])g+=`<path transform="translate(0 ${o})" d="${d}" stroke="${on?'#22c3f3':'#2b3a41'}" stroke-width="2.5"/>`}
+  el.innerHTML=`<svg class="tr" aria-hidden="true">${g}</svg>`+L.map((l,i)=>{const f=free(l),k=ns(l);return `<button class="nd ${l==n?'now':k?'ok':''}" data-l="${l.id}" style="left:${P[i][0]}px;top:${P[i][1]-31}px" ${f?'':'disabled'} aria-label="Livello ${i+1}, ${l.n}, ${f?k+' stelle su 3':'bloccato'}"><i>${i+1}</i>${ss(S.b[l.id])}<span>${f||k?l.n:'Bloccato'}</span></button>`}).join('')}}
+const goals=(l,r)=>`<ul class="goal">${[['Problema risolto',''],['Tempo',`entro ${l.tm} min`,r&&r.min+' min'],['Soldi',l.te?`entro ${l.te} €`:'nessuna spesa inutile',r&&r.eur+' €']].map((g,i)=>`<li class="${r?r.s[i]?'y':'':S.b[l.id]?.[i]?'y':''}">${SV}<span>${g[0]}${g[1]?`<br><span class="mu">${g[1]}</span>`:''}</span><b>${g[2]||''}</b></li>`).join('')}</ul>`;
+const show=h=>{$('dl').firstElementChild.innerHTML=h;if(!$('dl').open)$('dl').showModal()};
+function info(l){show(`<div><h2>${l.n}</h2><p class="mu">${l.w}</p></div><p>${l.d}</p>${goals(l)}${S.sv[l.id]!=null?`<p class="mu">Miglior risparmio: ${S.sv[l.id]} €</p>`:''}<div class="row"><button data-x="close">Indietro</button><button class="go" data-x="play" data-l="${l.id}">${ns(l)?'Rigioca':'Gioca'}</button></div>`)}
+function play(l){cur=l;hud={min:0,eur:0};$('dl').close();$('map').hidden=true;$('play').hidden=false;$('ln').textContent=l.n;meter();for(const k in F)F[k].el.hidden=k!=l.f;let f=F[l.f];if(!f){const el=document.createElement('iframe');el.title='Livello';el.src=l.f+'.html';f=F[l.f]={el,ok:0};$('fr').append(el);setTimeout(()=>{if(!f.ok)$('ld').textContent='Il livello ci mette più del previsto. Controlla la connessione, poi torna alla mappa e riprova.'},12000)}if(f.ok)go()}
+const post=(f,o)=>f.el.contentWindow.postMessage({a404:1,...o},'*'),go=()=>post(F[cur.f],{t:'load',a:cur.a,build:S.build,kn:S.kn,mute:S.mute});
+function meter(){const l=cur,a=hud.min>l.tm,b=hud.eur>l.te;$('mm').className='mt'+(a?' x':'');$('mm').innerHTML=SV+`${hud.min} / ${l.tm} min`;$('me').className='mt'+(b?' x':'');$('me').innerHTML=SV+`${hud.eur} / ${l.te} €`}
+function back(){cur=null;$('dl').close();$('play').hidden=true;$('map').hidden=false;map()}
+function end(d){const l=cur,s=[1,d.min<=l.tm?1:0,d.eur<=l.te?1:0],sv=Math.max(0,Math.round(l.q-d.eur-d.min*.5)),k=s.filter(Boolean).length,o0=TP.map((t,i)=>open(i)),old=ns(l);
+ if(k>=old)S.b[l.id]=s;S.sv[l.id]=Math.max(S.sv[l.id]||0,sv);if(d.build)S.build=d.build;if(d.kn)S.kn=d.kn;save();const un=TP.findIndex((t,i)=>open(i)&&!o0[i]),n=LV[LV.indexOf(l)+1],can=n&&free(n);
+ show(`<div class="big" role="img" aria-label="${k} stelle su 3">${s.map((y,i)=>`<span class="${y?'y':''}" style="animation-delay:${.15+i*.22}s">${SV}</span>`).join('')}</div><div style="text-align:center"><h2>${['','Risolto','Buon lavoro','Lavoro perfetto'][k]}</h2><p class="mu">Un tecnico esterno avrebbe chiesto ${l.q} €. Risparmiati: <b style="color:var(--ink)">${sv} €</b></p></div>${goals(l,{min:d.min,eur:d.eur,s})}${d.note?`<p>${d.note}</p>`:''}${un>0?`<p><b>Hai sbloccato la tappa ${un+1}: ${TP[un][0]}.</b></p>`:n&&!can&&n.T!=l.T?`<p>Per la prossima tappa servono ${TP[n.T][2]} stelle, ne hai ${tot()}.</p>`:''}<div class="row"><button data-x="map">Mappa</button><button data-x="play" data-l="${l.id}" class="${k<3&&!can?'go':''}">Riprova</button>${can?`<button class="go" data-x="play" data-l="${n.id}">Prossimo livello</button>`:''}</div>`);
+ if(!S.mute)try{const c=new AudioContext();[523,659,784].slice(0,k).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.18+i*.22;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.0005,t+.4);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.42)})}catch(e){}}
+addEventListener('message',e=>{const k=Object.keys(F).find(k=>F[k].el.contentWindow===e.source);if(!k||e.data?.a404!==1)return;const d=e.data;if(d.t=='ready'){F[k].ok=1;if(cur?.f==k)go()}if(cur?.f!=k||$('dl').open)return;if(d.t=='hud'){hud={min:+d.min||0,eur:+d.eur||0};meter()}if(d.t=='done')end({min:+d.min||0,eur:+d.eur||0,build:d.build,kn:Array.isArray(d.kn)?d.kn:null,note:String(d.note||'').replace(/[<&]/g,'')})});
+addEventListener('click',e=>{const n=e.target.closest?.('.nd');if(n&&!n.disabled)return info(LV.find(l=>l.id==n.dataset.l));const x=e.target.closest?.('[data-x]')?.dataset;if(x?.x=='close')$('dl').close();if(x?.x=='map')back();if(x?.x=='play')play(LV.find(l=>l.id==x.l))});
+$('dl').addEventListener('cancel',e=>{if(cur){e.preventDefault();back()}});
+$('bk').onclick=back;const sn=()=>$('snd').textContent=S.mute?'Suoni no':'Suoni sì';$('snd').onclick=()=>{S.mute=S.mute?0:1;sn();save();for(const k in F)post(F[k],{t:'mute',mute:S.mute})};
+$('lg').onclick=()=>{if(++taps==7){taps=0;S.dev=S.dev?0:1;save();map();$('rk').textContent=S.dev?'Modalità collaudo: tutto sbloccato':'Modalità collaudo spenta'}};
+const ro=new ResizeObserver(()=>lay());
+function start(d){let s=d;if(s?.v!=1)try{s=JSON.parse(localStorage.getItem('aula404-gioco'))}catch(e){}if(s?.v==1)S={...S,...s};sn();map();ro.observe($('boards'))}
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data??null);
+}
+</script></body></html>
