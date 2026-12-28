@@ -16,7 +16,8 @@ I progressi restano nel browser. Il gioco non chiede account e non raccoglie dat
 |---|---|---|
 | 1. Dentro il PC | 12 | Componenti in 3D, montaggio, diagnosi dei guasti |
 | 2. Primi comandi | 6 | Prompt dei comandi simulato, con obiettivi guidati |
-| 3. Richieste vere | 5 | File spariti, processi, gruppi e permessi, avvio automatico e file batch |
+| 3. Richieste vere | 6 | File spariti, processi, gruppi e permessi, avvio automatico e file batch |
+| 4. La rete | 5 | Indirizzi, DHCP, gateway, DNS, trovare il punto in cui si interrompe |
 
 Ogni livello vale fino a tre stelle: problema risolto, tempo, soldi. Il tempo è simulato: ogni prova o comando costa minuti.
 
@@ -35,5 +36,5 @@ Sono utili soprattutto queste segnalazioni:
 
 - `index.html`: mappa, stelle, progressi
 - `hw.html`: tappa 1
-- `term.html`: tappe 2 e 3
-- `lib/`: three.js r128 (MIT), caratteri Archivo e JetBrains Mono (OFL), con le rispettive licenze
+- `term.html`: tappe da 2 a 4
+- `lib/`: three.js r128 (MIT), caratteri Figtree e JetBrains Mono (OFL), con le rispettive licenze
